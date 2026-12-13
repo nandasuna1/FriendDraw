@@ -144,4 +144,45 @@ describe("room API", () => {
     expect(tooLate.statusCode).toBe(404);
     await app.close();
   });
+
+  it("returns only the requesting participant's assigned recipient", async () => {
+    const app = buildApp({ dbPath: ":memory:" });
+    const created = await app.inject({
+      method: "POST",
+      url: "/api/rooms",
+      payload: { name: "Ana" }
+    });
+    const room = created.json();
+    await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "Leo" }
+    });
+    await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "Sam" }
+    });
+
+    await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/draw`,
+      payload: { name: "Ana" }
+    });
+
+    const result = await app.inject({
+      method: "GET",
+      url: `/api/rooms/${room.code}/results/Ana`
+    });
+    expect(result.statusCode).toBe(200);
+    expect(result.json().recipient).toBeDefined();
+    expect(result.json().recipient).not.toBe("Ana");
+
+    const unknown = await app.inject({
+      method: "GET",
+      url: `/api/rooms/${room.code}/results/Mia`
+    });
+    expect(unknown.statusCode).toBe(404);
+    await app.close();
+  });
 });

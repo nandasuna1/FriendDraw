@@ -102,6 +102,36 @@ export function buildApp(options: { dbPath?: string } = {}) {
     return room;
   });
 
+  app.get("/api/rooms/:code/results/:name", async (request, reply) => {
+    const params = z.object({
+      code: z.string().trim().min(1),
+      name: z.string().trim().min(1)
+    }).parse(request.params);
+    const room = store.getRoom(params.code);
+    if (!room) {
+      app.log.error({ code: params.code }, "participant result read rejected");
+      return reply.code(404).send({ error: "Room not found" });
+    }
+    if (room.status !== "started") {
+      app.log.error({ code: params.code, name: params.name }, "participant result read rejected");
+      return reply.code(409).send({ error: "The draw has not started" });
+    }
+    const participant = room.participants.find(
+      (item) => item.name.toLowerCase() === params.name.toLowerCase()
+    );
+    if (!participant) {
+      app.log.error({ code: params.code, name: params.name }, "participant result read rejected");
+      return reply.code(404).send({ error: "Participant not found" });
+    }
+    const recipient = store.getRecipient(params.code, participant.name);
+    if (!recipient) {
+      app.log.error({ code: params.code, name: participant.name }, "participant result read rejected");
+      return reply.code(409).send({ error: "Recipient not assigned" });
+    }
+    app.log.info({ code: params.code, name: participant.name }, "participant result read");
+    return { recipient };
+  });
+
   app.get("/api/rooms/:code/events", async (request, reply) => {
     const params = z.object({ code: z.string().trim().min(1) }).parse(request.params);
     const room = store.getRoom(params.code);
