@@ -3,6 +3,9 @@ import pino from "pino";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { ServerResponse } from "node:http";
+import { z } from "zod";
+import { RoomStore } from "./room-store";
 
 const logPath = fileURLToPath(new URL("../../logs/app.log", import.meta.url));
 mkdirSync(dirname(logPath), { recursive: true });
@@ -12,13 +15,82 @@ const logger = pino(
   pino.destination({ dest: logPath, mkdir: true, sync: false })
 );
 
-export function buildApp() {
+export function buildApp(options: { dbPath?: string } = {}) {
   const app = Fastify({
     loggerInstance: logger
   });
+  const dbPath = options.dbPath ?? fileURLToPath(new URL("../../frienddraw.db", import.meta.url));
+  const store = new RoomStore(dbPath, (event, fields) => app.log.info(fields ?? {}, event));
+  const eventClients = new Set<ServerResponse>();
 
   app.get("/api/health", async () => {
     return { status: "ok" };
+  });
+
+  app.post("/api/rooms", async (request, reply) => {
+    const schema = z.object({ name: z.string().trim().min(1) });
+    const result = schema.safeParse(request.body);
+    if (!result.success) {
+      app.log.error("room create rejected");
+      return reply.code(400).send({ error: "Name is required" });
+    }
+    const room = store.createRoom(result.data.name);
+    return reply.code(201).send(room);
+  });
+
+  app.post("/api/rooms/:code/join", async (request, reply) => {
+    const schema = z.object({ name: z.string().trim().min(1) });
+    const result = schema.safeParse(request.body);
+    if (!result.success) {
+      app.log.error("room join rejected");
+      return reply.code(400).send({ error: "Name is required" });
+    }
+    const params = z.object({ code: z.string().trim().min(1) }).parse(request.params);
+    const joined = store.joinRoom(params.code, result.data.name);
+    if (!joined.ok) {
+      app.log.error({ reason: joined.reason }, "room join rejected");
+      const status = joined.reason === "name-taken" ? 409 : 404;
+      const error =
+        joined.reason === "name-taken"
+          ? "That name is taken"
+          : joined.reason === "room-started"
+            ? "The room draw has started"
+            : "Room not found";
+      return reply.code(status).send({ error });
+    }
+
+    for (const client of eventClients) {
+      client.write(`data: ${JSON.stringify(joined.room)}\n\n`);
+    }
+    return reply.send(joined.room);
+  });
+
+  app.get("/api/rooms/:code", async (request, reply) => {
+    const params = z.object({ code: z.string().trim().min(1) }).parse(request.params);
+    const room = store.getRoom(params.code);
+    if (!room) {
+      app.log.error({ code: params.code }, "room list read failed");
+      return reply.code(404).send({ error: "Room not found" });
+    }
+    return room;
+  });
+
+  app.get("/api/rooms/:code/events", async (request, reply) => {
+    const params = z.object({ code: z.string().trim().min(1) }).parse(request.params);
+    const room = store.getRoom(params.code);
+    if (!room) return reply.code(404).send({ error: "Room not found" });
+
+    reply.raw.setHeader("Content-Type", "text/event-stream");
+    reply.raw.setHeader("Cache-Control", "no-cache");
+    reply.raw.setHeader("Connection", "keep-alive");
+    reply.raw.write(`data: ${JSON.stringify(room)}\n\n`);
+    eventClients.add(reply.raw);
+    request.raw.on("close", () => eventClients.delete(reply.raw));
+    return reply.hijack();
+  });
+
+  app.addHook("onClose", async () => {
+    store.close();
   });
 
   return app;

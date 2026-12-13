@@ -43,3 +43,31 @@ describe("RoomStore", () => {
     store.close();
   });
 });
+
+describe("room API", () => {
+  it("creates and joins a room", async () => {
+    const app = buildApp({ dbPath: ":memory:" });
+    const created = await app.inject({
+      method: "POST",
+      url: "/api/rooms",
+      payload: { name: "Ana" }
+    });
+
+    expect(created.statusCode).toBe(201);
+    const room = created.json();
+    const joined = await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "Leo" }
+    });
+    expect(joined.statusCode).toBe(200);
+
+    const duplicate = await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "ana" }
+    });
+    expect(duplicate.statusCode).toBe(409);
+    await app.close();
+  });
+});
