@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-13T11:35:00-03:00
+Updated: 2026-12-13T11:37:00-03:00
 Branch: agent/build
 Current slice: 2, step 4 of 4
-Last commit: 65c35c9 slice 2 step 4: add draw browser test
+Last commit: d3a7eb0 chore: mark slice 2 complete
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -19,9 +19,10 @@ Last commit: 65c35c9 slice 2 step 4: add draw browser test
 - Added the creator Start draw control and started status.
 - Added and passed the B4 Playwright test.
 - Completed Slice 2 locally.
+- Slice 2 CI passed: 49122326145.
 
 ## Next
-- Add and run the B4 Playwright test.
+- Plan Slice 3 and start recipient-result storage/API.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.
