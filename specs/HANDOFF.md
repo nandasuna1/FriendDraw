@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-13T11:24:49-03:00
 Branch: agent/build
-Current slice: 1, step 3 of 4
-Last commit: 57a8f23 slice 1 step 2: add room API
+Current slice: 1, step 4 of 4
+Last commit: 00dc08d slice 1 step 3: add room UI
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -10,6 +10,7 @@ Last commit: 57a8f23 slice 1 step 2: add room API
 - Added SQLite room storage and duplicate-name/room unit tests.
 - Added create, join, list, and SSE room API routes with tests.
 - Built create/join actions and the live SSE waiting room UI.
+- Added B1, B2, and B3 Playwright coverage.
 
 ## Next
 - Add and run B1, B2, and B3 Playwright tests.
