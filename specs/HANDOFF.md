@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-13T11:24:49-03:00
+Updated: 2026-12-13T11:35:00-03:00
 Branch: agent/build
-Current slice: 1, step 4 of 4
-Last commit: cbb591f slice 1 step 4: add room browser tests
+Current slice: 2, planning
+Last commit: 6d5c35d chore: mark slice 1 complete
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -12,9 +12,11 @@ Last commit: cbb591f slice 1 step 4: add room browser tests
 - Built create/join actions and the live SSE waiting room UI.
 - Added B1, B2, and B3 Playwright coverage.
 - Completed Slice 1 locally.
+- Slice 1 CI passed: 49122005583.
+- Planned Slice 2 for B4.
 
 ## Next
-- Add and run B1, B2, and B3 Playwright tests.
+- Create .github/prompts/slice-2.prompt.md work, then implement draw assignment.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.
