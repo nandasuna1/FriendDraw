@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-13T11:35:00-03:00
 Branch: agent/build
-Current slice: 2, step 1 of 4
-Last commit: 7a5a062 chore: plan slice 2
+Current slice: 2, step 2 of 4
+Last commit: 9f0f3dc slice 2 step 1: add draw assignments
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -15,9 +15,10 @@ Last commit: 7a5a062 chore: plan slice 2
 - Slice 1 CI passed: 49122005583.
 - Planned Slice 2 for B4.
 - Added draw assignment storage and unit tests.
+- Added the draw API and API unit coverage.
 
 ## Next
-- Wire POST /api/rooms/:code/draw.
+- Add the creator Start draw control and status UI.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.

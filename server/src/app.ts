@@ -65,6 +65,33 @@ export function buildApp(options: { dbPath?: string } = {}) {
     return reply.send(joined.room);
   });
 
+  app.post("/api/rooms/:code/draw", async (request, reply) => {
+    const schema = z.object({ name: z.string().trim().min(1) });
+    const result = schema.safeParse(request.body);
+    if (!result.success) {
+      app.log.error("draw start rejected");
+      return reply.code(400).send({ error: "Name is required" });
+    }
+    const params = z.object({ code: z.string().trim().min(1) }).parse(request.params);
+    const started = store.startDraw(params.code, result.data.name);
+    if (!started.ok) {
+      app.log.error({ reason: started.reason }, "draw start rejected");
+      const status = started.reason === "too-few-participants" ? 409 : 403;
+      const error =
+        started.reason === "too-few-participants"
+          ? "At least three participants are required"
+          : started.reason === "not-creator"
+            ? "Only the creator can start the draw"
+            : "The room draw cannot be started";
+      return reply.code(status).send({ error });
+    }
+
+    for (const client of eventClients) {
+      client.write(`data: ${JSON.stringify(started.room)}\n\n`);
+    }
+    return started.room;
+  });
+
   app.get("/api/rooms/:code", async (request, reply) => {
     const params = z.object({ code: z.string().trim().min(1) }).parse(request.params);
     const room = store.getRoom(params.code);

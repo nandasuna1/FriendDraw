@@ -101,4 +101,47 @@ describe("room API", () => {
     expect(duplicate.statusCode).toBe(409);
     await app.close();
   });
+
+  it("starts a draw only for the creator with at least three participants", async () => {
+    const app = buildApp({ dbPath: ":memory:" });
+    const created = await app.inject({
+      method: "POST",
+      url: "/api/rooms",
+      payload: { name: "Ana" }
+    });
+    const room = created.json();
+    await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "Leo" }
+    });
+    await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "Sam" }
+    });
+
+    const rejected = await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/draw`,
+      payload: { name: "Leo" }
+    });
+    expect(rejected.statusCode).toBe(403);
+
+    const started = await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/draw`,
+      payload: { name: "Ana" }
+    });
+    expect(started.statusCode).toBe(200);
+    expect(started.json().status).toBe("started");
+
+    const tooLate = await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "Mia" }
+    });
+    expect(tooLate.statusCode).toBe(404);
+    await app.close();
+  });
 });
