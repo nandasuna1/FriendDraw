@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-13T11:35:00-03:00
 Branch: agent/build
-Current slice: 2, step 2 of 4
-Last commit: 9f0f3dc slice 2 step 1: add draw assignments
+Current slice: 2, step 3 of 4
+Last commit: 9a76da4 slice 2 step 2: add draw API
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -16,9 +16,10 @@ Last commit: 9f0f3dc slice 2 step 1: add draw assignments
 - Planned Slice 2 for B4.
 - Added draw assignment storage and unit tests.
 - Added the draw API and API unit coverage.
+- Added the creator Start draw control and started status.
 
 ## Next
-- Add the creator Start draw control and status UI.
+- Add and run the B4 Playwright test.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.

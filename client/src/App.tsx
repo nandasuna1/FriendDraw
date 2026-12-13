@@ -69,6 +69,22 @@ export function App() {
     setView("waiting");
   }
 
+  async function startDraw() {
+    if (!room) return;
+    setError("");
+    const response = await fetch(`/api/rooms/${room.code}/draw`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name })
+    });
+    if (!response.ok) {
+      const body = await response.json() as { error?: string };
+      setError(body.error ?? "Could not start the draw");
+      return;
+    }
+    setRoom(await response.json() as Room);
+  }
+
   return (
     <main className="app">
       <h1>FriendDraw</h1>
@@ -108,6 +124,17 @@ export function App() {
               </div>
             ))}
           </div>
+          {room.status === "waiting" && room.creatorName === name && (
+            <button
+              type="button"
+              disabled={room.participants.length < 3}
+              onClick={startDraw}
+            >
+              Start draw
+            </button>
+          )}
+          {room.status === "started" && <p role="status">Draw started</p>}
+          {error && <p role="alert">{error}</p>}
         </section>
       )}
       <small>Health: {health}</small>
