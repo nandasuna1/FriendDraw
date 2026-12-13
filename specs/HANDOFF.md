@@ -1,7 +1,7 @@
 # Handoff
-Updated: 2026-12-13T12:58:00-03:00
+Updated: 2026-12-13T18:55:00-03:00
 Branch: agent/build
-Current slice: 4, step 0 of 3
+Current slice: 4, step 2 of 3
 Last commit: 36b5964 chore: mark slice 3 complete
 
 ## Done
@@ -25,9 +25,12 @@ Last commit: 36b5964 chore: mark slice 3 complete
 - Added and passed B5 browser coverage.
 - Serialized Playwright room tests to remove cross-test races.
 - Completed Slice 3; CI passed: 49122451594.
+- Created Slice 4 prompt and added browser-local room/result recovery.
+- Added tab-scoped and browser-fallback storage for waiting rooms and started results.
+- Added and passed the B6 browser recovery test.
 
 ## Next
-- Build the result UI, then add B5 browser coverage.
+- Add the Slice 4 browser test commit, run final checks, push and wait for CI.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.

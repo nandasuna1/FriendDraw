@@ -22,6 +22,8 @@ test("B2: Join a room", async ({ page, context }) => {
 
   const joinPage = await context.newPage();
   await joinPage.goto("/");
+  await joinPage.evaluate(() => localStorage.clear());
+  await joinPage.reload();
   await joinPage.getByRole("button", { name: "Enter a room code" }).click();
   await joinPage.getByLabel("Room code").fill(code!);
   await joinPage.getByLabel("Your name").fill("Ana");
@@ -43,6 +45,8 @@ test("B3: View the waiting room", async ({ page, context }) => {
 
   const joinPage = await context.newPage();
   await joinPage.goto("/");
+  await joinPage.evaluate(() => localStorage.clear());
+  await joinPage.reload();
   await joinPage.getByRole("button", { name: "Enter a room code" }).click();
   await joinPage.getByLabel("Room code").fill(code!);
   await joinPage.getByLabel("Your name").fill("Leo");

@@ -11,6 +11,40 @@ type Room = {
 };
 
 type View = "home" | "create" | "join" | "waiting";
+type BrowserMemory = {
+  roomCode: string;
+  participantName: string;
+  recipient?: string;
+};
+
+const browserMemoryKey = "frienddraw.browser-memory";
+
+function readBrowserMemory(): BrowserMemory | null {
+  const saved = sessionStorage.getItem(browserMemoryKey) ?? localStorage.getItem(browserMemoryKey);
+  if (!saved) return null;
+  try {
+    const value = JSON.parse(saved) as Partial<BrowserMemory>;
+    if (!value.roomCode || !value.participantName) return null;
+    return {
+      roomCode: value.roomCode,
+      participantName: value.participantName,
+      recipient: value.recipient
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeBrowserMemory(memory: BrowserMemory) {
+  const serialized = JSON.stringify(memory);
+  sessionStorage.setItem(browserMemoryKey, serialized);
+  localStorage.setItem(browserMemoryKey, serialized);
+}
+
+function clearBrowserMemory() {
+  sessionStorage.removeItem(browserMemoryKey);
+  localStorage.removeItem(browserMemoryKey);
+}
 
 export function App() {
   const [health, setHealth] = useState("");
@@ -30,6 +64,31 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    const memory = readBrowserMemory();
+    if (!memory) return;
+    fetch(`/api/rooms/${memory.roomCode}`)
+      .then((response) => {
+        if (!response.ok) throw new Error("Room not found");
+        return response.json() as Promise<Room>;
+      })
+      .then((restoredRoom) => {
+        const isParticipant = restoredRoom.participants.some(
+          (participant) => participant.name.toLowerCase() === memory.participantName.toLowerCase()
+        );
+        if (!isParticipant) {
+          clearBrowserMemory();
+          return;
+        }
+        setRoom(restoredRoom);
+        setName(memory.participantName);
+        setCode(memory.roomCode);
+        setRecipient(memory.recipient ?? "");
+        setView("waiting");
+      })
+      .catch(() => clearBrowserMemory());
+  }, []);
+
+  useEffect(() => {
     if (view !== "waiting" || !room) return;
     const events = new EventSource(`/api/rooms/${room.code}/events`);
     events.onmessage = (event) => {
@@ -45,7 +104,14 @@ export function App() {
         if (!response.ok) throw new Error("Could not load result");
         return response.json() as Promise<{ recipient: string }>;
       })
-      .then((data) => setRecipient(data.recipient))
+      .then((data) => {
+        setRecipient(data.recipient);
+        writeBrowserMemory({
+          roomCode: room.code,
+          participantName: name,
+          recipient: data.recipient
+        });
+      })
       .catch(() => setError("Could not load your result"));
   }, [room?.code, room?.status, name, view]);
 
@@ -61,7 +127,9 @@ export function App() {
       setError("Enter a name");
       return;
     }
-    setRoom(await response.json() as Room);
+    const createdRoom = await response.json() as Room;
+    setRoom(createdRoom);
+    writeBrowserMemory({ roomCode: createdRoom.code, participantName: name });
     setView("waiting");
   }
 
@@ -78,7 +146,9 @@ export function App() {
       setError(body.error ?? "Could not join the room");
       return;
     }
-    setRoom(await response.json() as Room);
+    const joinedRoom = await response.json() as Room;
+    setRoom(joinedRoom);
+    writeBrowserMemory({ roomCode: joinedRoom.code, participantName: name });
     setView("waiting");
   }
 

@@ -13,6 +13,8 @@ test("B4: Start the draw", async ({ page, context }) => {
   for (const participantName of ["Leo", "Sam"]) {
     const joinPage = await context.newPage();
     await joinPage.goto("/");
+    await joinPage.evaluate(() => localStorage.clear());
+    await joinPage.reload();
     await joinPage.getByRole("button", { name: "Enter a room code" }).click();
     await joinPage.getByLabel("Room code").fill(code!);
     await joinPage.getByLabel("Your name").fill(participantName);
@@ -26,6 +28,8 @@ test("B4: Start the draw", async ({ page, context }) => {
 
   const latePage = await context.newPage();
   await latePage.goto("/");
+  await latePage.evaluate(() => localStorage.clear());
+  await latePage.reload();
   await latePage.getByRole("button", { name: "Enter a room code" }).click();
   await latePage.getByLabel("Room code").fill(code!);
   await latePage.getByLabel("Your name").fill("Mia");

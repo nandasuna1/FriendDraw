@@ -11,6 +11,8 @@ test("B5: View and copy a result", async ({ page, context }) => {
 
   const leoPage = await context.newPage();
   await leoPage.goto("/");
+  await leoPage.evaluate(() => localStorage.clear());
+  await leoPage.reload();
   await leoPage.getByRole("button", { name: "Enter a room code" }).click();
   await leoPage.getByLabel("Room code").fill(code!);
   await leoPage.getByLabel("Your name").fill("Leo");
@@ -18,6 +20,8 @@ test("B5: View and copy a result", async ({ page, context }) => {
 
   const samPage = await context.newPage();
   await samPage.goto("/");
+  await samPage.evaluate(() => localStorage.clear());
+  await samPage.reload();
   await samPage.getByRole("button", { name: "Enter a room code" }).click();
   await samPage.getByLabel("Room code").fill(code!);
   await samPage.getByLabel("Your name").fill("Sam");
