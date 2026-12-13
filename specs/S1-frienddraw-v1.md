@@ -57,7 +57,7 @@ Small slices, each usable on its own.
 1. [x] Create and join a room, with participant validation and the waiting room.
 2. [x] Start a draw and assign one recipient to every participant.
 3. [x] Show, copy, and save browser-local results.
-4. Restore rooms and results after refresh.
+4. [x] Restore rooms and results after refresh.
 5. Enforce participant limits and five-day room expiration.
 
 ## Open questions
