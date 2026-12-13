@@ -56,7 +56,7 @@ Let a group of distant friends create a shared gift-draw room, join it, and priv
 Small slices, each usable on its own.
 1. [x] Create and join a room, with participant validation and the waiting room.
 2. [x] Start a draw and assign one recipient to every participant.
-3. Show, copy, and save browser-local results.
+3. [x] Show, copy, and save browser-local results.
 4. Restore rooms and results after refresh.
 5. Enforce participant limits and five-day room expiration.
 
