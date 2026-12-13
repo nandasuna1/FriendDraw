@@ -12,11 +12,24 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] }
     }
   ],
-  webServer: {
-    command: "npm run dev",
-    cwd: "..",
-    url: "http://127.0.0.1:5173",
-    reuseExistingServer: true,
-    timeout: 120_000
-  }
+  webServer: [
+    {
+      command: "npm run dev --workspace server",
+      cwd: "..",
+      url: "http://127.0.0.1:3000/api/health",
+      reuseExistingServer: true,
+      timeout: 120_000,
+      stdout: "pipe",
+      stderr: "pipe"
+    },
+    {
+      command: "npm run dev --workspace client",
+      cwd: "..",
+      url: "http://127.0.0.1:5173",
+      reuseExistingServer: true,
+      timeout: 120_000,
+      stdout: "pipe",
+      stderr: "pipe"
+    }
+  ]
 });
