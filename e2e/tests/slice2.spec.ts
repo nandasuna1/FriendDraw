@@ -17,6 +17,7 @@ test("B4: Start the draw", async ({ page, context }) => {
     await joinPage.getByLabel("Room code").fill(code!);
     await joinPage.getByLabel("Your name").fill(participantName);
     await joinPage.getByRole("button", { name: "Join room" }).click();
+    await expect(joinPage.getByRole("heading", { name: "Waiting room" })).toBeVisible();
   }
 
   await expect(page.getByRole("button", { name: "Start draw" })).toBeEnabled();

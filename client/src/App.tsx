@@ -100,7 +100,16 @@ export function App() {
 
   async function copyRecipient() {
     if (!recipient) return;
-    await navigator.clipboard.writeText(recipient);
+    try {
+      await navigator.clipboard.writeText(recipient);
+    } catch {
+      const input = document.createElement("textarea");
+      input.value = recipient;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    }
     setCopied(true);
   }
 

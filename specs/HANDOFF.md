@@ -1,7 +1,7 @@
 # Handoff
 Updated: 2026-12-13T11:42:00-03:00
 Branch: agent/build
-Current slice: 3, step 1 of 3
+Current slice: 3, step 3 of 3
 Last commit: fe98975 slice 3 step 1: add recipient result API
 
 ## Done
@@ -21,6 +21,9 @@ Last commit: fe98975 slice 3 step 1: add recipient result API
 - Completed Slice 2 locally.
 - Slice 2 CI passed: 49122326145.
 - Added the private recipient result API and unit coverage.
+- Added the result UI and clipboard fallback.
+- Added and passed B5 browser coverage.
+- Serialized Playwright room tests to remove cross-test races.
 
 ## Next
 - Build the result UI, then add B5 browser coverage.
