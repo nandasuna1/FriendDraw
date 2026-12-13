@@ -15,12 +15,12 @@ const logger = pino(
   pino.destination({ dest: logPath, mkdir: true, sync: false })
 );
 
-export function buildApp(options: { dbPath?: string } = {}) {
+export function buildApp(options: { dbPath?: string; now?: () => number } = {}) {
   const app = Fastify({
     loggerInstance: logger
   });
   const dbPath = options.dbPath ?? fileURLToPath(new URL("../../frienddraw.db", import.meta.url));
-  const store = new RoomStore(dbPath, (event, fields) => app.log.info(fields ?? {}, event));
+  const store = new RoomStore(dbPath, (event, fields) => app.log.info(fields ?? {}, event), options.now);
   const eventClients = new Set<ServerResponse>();
 
   app.get("/api/health", async () => {
@@ -49,13 +49,18 @@ export function buildApp(options: { dbPath?: string } = {}) {
     const joined = store.joinRoom(params.code, result.data.name);
     if (!joined.ok) {
       app.log.error({ reason: joined.reason }, "room join rejected");
-      const status = joined.reason === "name-taken" ? 409 : 404;
+      const status =
+        joined.reason === "name-taken" || joined.reason === "room-full" ? 409 : 404;
       const error =
         joined.reason === "name-taken"
           ? "That name is taken"
           : joined.reason === "room-started"
             ? "The room draw has started"
-            : "Room not found";
+            : joined.reason === "room-full"
+              ? "This room is full"
+              : joined.reason === "room-expired"
+                ? "This room has expired"
+                : "Room not found";
       return reply.code(status).send({ error });
     }
 

@@ -211,4 +211,49 @@ describe("room API", () => {
     expect(unknown.statusCode).toBe(404);
     await app.close();
   });
+
+  it("rejects joins to a full room", async () => {
+    const app = buildApp({ dbPath: ":memory:" });
+    const created = await app.inject({
+      method: "POST",
+      url: "/api/rooms",
+      payload: { name: "Participant 1" }
+    });
+    const room = created.json();
+    for (let index = 2; index <= 50; index += 1) {
+      await app.inject({
+        method: "POST",
+        url: `/api/rooms/${room.code}/join`,
+        payload: { name: `Participant ${index}` }
+      });
+    }
+    const rejected = await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "Participant 51" }
+    });
+    expect(rejected.statusCode).toBe(409);
+    expect(rejected.json()).toEqual({ error: "This room is full" });
+    await app.close();
+  });
+
+  it("rejects joins to expired rooms", async () => {
+    let now = 1_000;
+    const app = buildApp({ dbPath: ":memory:", now: () => now });
+    const created = await app.inject({
+      method: "POST",
+      url: "/api/rooms",
+      payload: { name: "Ana" }
+    });
+    const room = created.json();
+    now += 5 * 24 * 60 * 60 * 1000;
+    const rejected = await app.inject({
+      method: "POST",
+      url: `/api/rooms/${room.code}/join`,
+      payload: { name: "Leo" }
+    });
+    expect(rejected.statusCode).toBe(404);
+    expect(rejected.json()).toEqual({ error: "This room has expired" });
+    await app.close();
+  });
 });
