@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-13T20:30:00-03:00
+Updated: 2026-12-13T20:32:00-03:00
 Branch: agent/build
 Current slice: 5, step 4 of 4
-Last commit: dfd216d slice 4 step 3: add refresh recovery browser test
+Last commit: c8bf98a slice 5 step 4: add room rules browser test
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -30,9 +30,13 @@ Last commit: dfd216d slice 4 step 3: add refresh recovery browser test
 - Added and passed the B6 browser recovery test.
 - Marked Slice 4 complete after CI 49178073257 passed.
 - Planned Slice 5 for B7.
+- Added 50-person and five-day room rules with unit/API coverage.
+- Added and passed B7 browser coverage.
+- Slice 5 CI passed: 49179824090.
+- Marked every Build order slice complete.
 
 ## Next
-- Add room limit and five-day expiration storage rules for Slice 5.
+- None.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.
