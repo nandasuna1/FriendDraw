@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-13T18:55:00-03:00
+Updated: 2026-12-13T18:58:00-03:00
 Branch: agent/build
-Current slice: 4, step 2 of 3
-Last commit: 36b5964 chore: mark slice 3 complete
+Current slice: 4, step 3 of 3
+Last commit: 393096b slice 4 step 2: restore rooms and results after refresh
 
 ## Done
 - Read the active spec and found no existing handoff.
