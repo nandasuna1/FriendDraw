@@ -11,6 +11,10 @@ export type Room = {
   participants: RoomParticipant[];
 };
 
+export type StartDrawResult =
+  | { ok: true; room: Room }
+  | { ok: false; reason: "room-not-found" | "not-creator" | "too-few-participants" | "already-started" };
+
 export class RoomStore {
   private readonly db: Database.Database;
 
@@ -90,6 +94,34 @@ export class RoomStore {
     return { ...room, participants };
   }
 
+  startDraw(code: string, creatorName: string): StartDrawResult {
+    const room = this.getRoom(code);
+    if (!room) return { ok: false, reason: "room-not-found" };
+    if (room.status === "started") return { ok: false, reason: "already-started" };
+    if (room.creatorName !== creatorName) return { ok: false, reason: "not-creator" };
+    if (room.participants.length < 3) return { ok: false, reason: "too-few-participants" };
+
+    const names = room.participants.map((participant) => participant.name);
+    const recipients = this.assignRecipients(names);
+    const update = this.db.prepare(
+      "UPDATE participants SET recipient_name = ? WHERE room_code = ? AND name = ?"
+    );
+    const transaction = this.db.transaction(() => {
+      names.forEach((name, index) => update.run(recipients[index], room.code, name));
+      this.db.prepare("UPDATE rooms SET status = 'started' WHERE code = ?").run(room.code);
+    });
+    transaction();
+    this.log?.("draw started", { code: room.code, participantCount: names.length });
+    return { ok: true, room: this.getRoom(room.code)! };
+  }
+
+  getRecipient(code: string, participantName: string): string | undefined {
+    const row = this.db.prepare(
+      "SELECT recipient_name AS recipientName FROM participants WHERE room_code = ? AND name = ? COLLATE NOCASE"
+    ).get(code.toUpperCase(), participantName) as { recipientName: string | null } | undefined;
+    return row?.recipientName ?? undefined;
+  }
+
   close(): void {
     this.db.close();
   }
@@ -103,5 +135,18 @@ export class RoomStore {
       ).join("");
     } while (this.db.prepare("SELECT 1 FROM rooms WHERE code = ?").get(code));
     return code;
+  }
+
+  private assignRecipients(names: string[]): string[] {
+    if (names.length < 2) return [];
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      const recipients = [...names];
+      for (let index = recipients.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [recipients[index], recipients[swapIndex]] = [recipients[swapIndex], recipients[index]];
+      }
+      if (names.every((name, index) => name !== recipients[index])) return recipients;
+    }
+    return names.map((_, index) => names[(index + 1) % names.length]);
   }
 }

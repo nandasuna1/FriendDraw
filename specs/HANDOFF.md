@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-13T11:35:00-03:00
 Branch: agent/build
-Current slice: 2, planning
-Last commit: 6d5c35d chore: mark slice 1 complete
+Current slice: 2, step 1 of 4
+Last commit: 7a5a062 chore: plan slice 2
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -14,9 +14,10 @@ Last commit: 6d5c35d chore: mark slice 1 complete
 - Completed Slice 1 locally.
 - Slice 1 CI passed: 49122005583.
 - Planned Slice 2 for B4.
+- Added draw assignment storage and unit tests.
 
 ## Next
-- Create .github/prompts/slice-2.prompt.md work, then implement draw assignment.
+- Wire POST /api/rooms/:code/draw.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.

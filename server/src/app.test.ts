@@ -42,6 +42,37 @@ describe("RoomStore", () => {
     });
     store.close();
   });
+
+  it("starts a draw with one non-self recipient for every participant", () => {
+    const store = new RoomStore();
+    const room = store.createRoom("Ana");
+    store.joinRoom(room.code, "Leo");
+    store.joinRoom(room.code, "Sam");
+
+    const started = store.startDraw(room.code, "Ana");
+    expect(started.ok).toBe(true);
+    expect(store.startDraw(room.code, "Leo").ok).toBe(false);
+    const rejectedJoin = store.joinRoom(room.code, "Mia");
+    expect(rejectedJoin.ok).toBe(false);
+    if (!rejectedJoin.ok) expect(rejectedJoin.reason).toBe("room-started");
+    for (const name of ["Ana", "Leo", "Sam"]) {
+      const recipient = store.getRecipient(room.code, name);
+      expect(recipient).toBeDefined();
+      expect(recipient).not.toBe(name);
+    }
+    store.close();
+  });
+
+  it("rejects a draw with fewer than three participants", () => {
+    const store = new RoomStore();
+    const room = store.createRoom("Ana");
+    store.joinRoom(room.code, "Leo");
+    expect(store.startDraw(room.code, "Ana")).toEqual({
+      ok: false,
+      reason: "too-few-participants"
+    });
+    store.close();
+  });
 });
 
 describe("room API", () => {
