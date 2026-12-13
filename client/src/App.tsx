@@ -19,6 +19,8 @@ export function App() {
   const [code, setCode] = useState("");
   const [room, setRoom] = useState<Room | null>(null);
   const [error, setError] = useState("");
+  const [recipient, setRecipient] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     fetch("/api/health")
@@ -35,6 +37,17 @@ export function App() {
     };
     return () => events.close();
   }, [room?.code, view]);
+
+  useEffect(() => {
+    if (view !== "waiting" || room?.status !== "started" || !name) return;
+    fetch(`/api/rooms/${room.code}/results/${encodeURIComponent(name)}`)
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load result");
+        return response.json() as Promise<{ recipient: string }>;
+      })
+      .then((data) => setRecipient(data.recipient))
+      .catch(() => setError("Could not load your result"));
+  }, [room?.code, room?.status, name, view]);
 
   async function createRoom(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -85,6 +98,12 @@ export function App() {
     setRoom(await response.json() as Room);
   }
 
+  async function copyRecipient() {
+    if (!recipient) return;
+    await navigator.clipboard.writeText(recipient);
+    setCopied(true);
+  }
+
   return (
     <main className="app">
       <h1>FriendDraw</h1>
@@ -133,7 +152,19 @@ export function App() {
               Start draw
             </button>
           )}
-          {room.status === "started" && <p role="status">Draw started</p>}
+          {room.status === "started" && (
+            <section className="result" aria-label="Your result">
+              <p role="status">Draw started</p>
+              <h3>You got</h3>
+              <strong className="recipient">{recipient}</strong>
+              <button type="button" onClick={copyRecipient} disabled={!recipient}>
+                {copied ? "Copied" : "Copy"}
+              </button>
+              <p className="save-warning" role="alert">
+                Save this result now. It may be lost if you close or refresh this browser.
+              </p>
+            </section>
+          )}
           {error && <p role="alert">{error}</p>}
         </section>
       )}

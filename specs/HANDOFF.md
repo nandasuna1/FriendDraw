@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-13T11:37:00-03:00
+Updated: 2026-12-13T11:42:00-03:00
 Branch: agent/build
-Current slice: 2, step 4 of 4
-Last commit: d3a7eb0 chore: mark slice 2 complete
+Current slice: 3, step 1 of 3
+Last commit: fe98975 slice 3 step 1: add recipient result API
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -20,9 +20,10 @@ Last commit: d3a7eb0 chore: mark slice 2 complete
 - Added and passed the B4 Playwright test.
 - Completed Slice 2 locally.
 - Slice 2 CI passed: 49122326145.
+- Added the private recipient result API and unit coverage.
 
 ## Next
-- Plan Slice 3 and start recipient-result storage/API.
+- Build the result UI, then add B5 browser coverage.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.

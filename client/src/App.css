@@ -45,3 +45,20 @@ input {
   border-radius: 50%;
   font-weight: 700;
 }
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.recipient {
+  font-size: 28px;
+}
+
+.save-warning {
+  max-width: 360px;
+  font-weight: 700;
+}
