@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-13T11:35:00-03:00
 Branch: agent/build
-Current slice: 2, step 3 of 4
-Last commit: 9a76da4 slice 2 step 2: add draw API
+Current slice: 2, step 4 of 4
+Last commit: e4af390 slice 2 step 3: add creator draw control
 
 ## Done
 - Read the active spec and found no existing handoff.
@@ -17,6 +17,7 @@ Last commit: 9a76da4 slice 2 step 2: add draw API
 - Added draw assignment storage and unit tests.
 - Added the draw API and API unit coverage.
 - Added the creator Start draw control and started status.
+- Added and passed the B4 Playwright test.
 
 ## Next
 - Add and run the B4 Playwright test.
