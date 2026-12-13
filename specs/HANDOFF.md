@@ -1,17 +1,18 @@
 # Handoff
 Updated: 2026-12-13T11:24:49-03:00
 Branch: agent/build
-Current slice: 1, step 2 of 4
-Last commit: 11e6bdf slice 1 step 1: add room storage
+Current slice: 1, step 3 of 4
+Last commit: 57a8f23 slice 1 step 2: add room API
 
 ## Done
 - Read the active spec and found no existing handoff.
 - Created slice-1.prompt.md and the agent/build branch.
 - Added SQLite room storage and duplicate-name/room unit tests.
 - Added create, join, list, and SSE room API routes with tests.
+- Built create/join actions and the live SSE waiting room UI.
 
 ## Next
-- Build the create/join/waiting-room React UI.
+- Add and run B1, B2, and B3 Playwright tests.
 
 ## Decisions made
 - Slice 1 covers B1, B2, and B3.
