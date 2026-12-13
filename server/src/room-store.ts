@@ -15,12 +15,20 @@ export type StartDrawResult =
   | { ok: true; room: Room }
   | { ok: false; reason: "room-not-found" | "not-creator" | "too-few-participants" | "already-started" };
 
+const roomLifetimeMs = 5 * 24 * 60 * 60 * 1000;
+
 export class RoomStore {
   private readonly db: Database.Database;
+  private readonly now: () => number;
 
-  constructor(filename = ":memory:", log?: (event: string, fields?: Record<string, unknown>) => void) {
+  constructor(
+    filename = ":memory:",
+    log?: (event: string, fields?: Record<string, unknown>) => void,
+    now: () => number = Date.now
+  ) {
     this.db = new Database(filename);
     this.log = log;
+    this.now = now;
     this.db.exec(`
       CREATE TABLE IF NOT EXISTS rooms (
         code TEXT PRIMARY KEY,
@@ -44,7 +52,7 @@ export class RoomStore {
     const code = this.generateCode();
     this.db.prepare(
       "INSERT INTO rooms (code, creator_name, status, created_at) VALUES (?, ?, 'waiting', ?)"
-    ).run(code, creatorName, Date.now());
+    ).run(code, creatorName, this.now());
     this.db.prepare(
       "INSERT INTO participants (room_code, name) VALUES (?, ?)"
     ).run(code, creatorName);
@@ -54,14 +62,19 @@ export class RoomStore {
 
   joinRoom(code: string, name: string):
     | { ok: true; room: Room }
-    | { ok: false; reason: "room-not-found" | "room-started" | "name-taken" } {
+    | { ok: false; reason: "room-not-found" | "room-started" | "name-taken" | "room-full" | "room-expired" } {
     const room = this.db.prepare(
-      "SELECT code, creator_name AS creatorName, status FROM rooms WHERE code = ?"
+      "SELECT code, creator_name AS creatorName, status, created_at AS createdAt FROM rooms WHERE code = ?"
     ).get(code.toUpperCase()) as
-      | { code: string; creatorName: string; status: "waiting" | "started" }
+      | { code: string; creatorName: string; status: "waiting" | "started"; createdAt: number }
       | undefined;
 
     if (!room) return { ok: false, reason: "room-not-found" };
+    if (this.now() - room.createdAt >= roomLifetimeMs) {
+      this.deleteRoom(room.code);
+      this.log?.("room expired", { code: room.code });
+      return { ok: false, reason: "room-expired" };
+    }
     if (room.status !== "waiting") return { ok: false, reason: "room-started" };
 
     const existing = this.db.prepare(
@@ -70,6 +83,13 @@ export class RoomStore {
     if (existing) {
       this.log?.("room join rejected", { code: room.code, reason: "name-taken" });
       return { ok: false, reason: "name-taken" };
+    }
+    const participantCount = this.db.prepare(
+      "SELECT COUNT(*) AS count FROM participants WHERE room_code = ?"
+    ).get(room.code) as { count: number };
+    if (participantCount.count >= 50) {
+      this.log?.("room join rejected", { code: room.code, reason: "room-full" });
+      return { ok: false, reason: "room-full" };
     }
 
     this.db.prepare(
@@ -81,11 +101,16 @@ export class RoomStore {
 
   getRoom(code: string): Room | undefined {
     const room = this.db.prepare(
-      "SELECT code, creator_name AS creatorName, status FROM rooms WHERE code = ?"
+      "SELECT code, creator_name AS creatorName, status, created_at AS createdAt FROM rooms WHERE code = ?"
     ).get(code.toUpperCase()) as
-      | { code: string; creatorName: string; status: "waiting" | "started" }
+      | { code: string; creatorName: string; status: "waiting" | "started"; createdAt: number }
       | undefined;
     if (!room) return undefined;
+    if (this.now() - room.createdAt >= roomLifetimeMs) {
+      this.deleteRoom(room.code);
+      this.log?.("room expired", { code: room.code });
+      return undefined;
+    }
 
     const participants = this.db.prepare(
       "SELECT name FROM participants WHERE room_code = ? ORDER BY rowid"
@@ -124,6 +149,14 @@ export class RoomStore {
 
   close(): void {
     this.db.close();
+  }
+
+  private deleteRoom(code: string): void {
+    const transaction = this.db.transaction(() => {
+      this.db.prepare("DELETE FROM participants WHERE room_code = ?").run(code);
+      this.db.prepare("DELETE FROM rooms WHERE code = ?").run(code);
+    });
+    transaction();
   }
 
   private generateCode(): string {

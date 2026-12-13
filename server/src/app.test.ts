@@ -73,6 +73,32 @@ describe("RoomStore", () => {
     });
     store.close();
   });
+
+  it("rejects joins when a room reaches fifty participants", () => {
+    const store = new RoomStore();
+    const room = store.createRoom("Participant 1");
+    for (let index = 2; index <= 50; index += 1) {
+      expect(store.joinRoom(room.code, `Participant ${index}`).ok).toBe(true);
+    }
+    expect(store.joinRoom(room.code, "Participant 51")).toEqual({
+      ok: false,
+      reason: "room-full"
+    });
+    store.close();
+  });
+
+  it("expires rooms five days after creation", () => {
+    let now = 1_000;
+    const store = new RoomStore(":memory:", undefined, () => now);
+    const room = store.createRoom("Ana");
+    now += 5 * 24 * 60 * 60 * 1000;
+    expect(store.joinRoom(room.code, "Leo")).toEqual({
+      ok: false,
+      reason: "room-expired"
+    });
+    expect(store.getRoom(room.code)).toBeUndefined();
+    store.close();
+  });
 });
 
 describe("room API", () => {
