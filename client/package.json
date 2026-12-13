@@ -1,0 +1,5 @@
+{
+  "name": "@frienddraw/client",
+  "private": true,
+  "type": "module"
+}
