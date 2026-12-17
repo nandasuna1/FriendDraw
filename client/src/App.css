@@ -1,64 +1,167 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: var(--viewport-min-width);
+  background: var(--color-background);
+}
+
+body {
+  min-width: var(--viewport-min-width);
+  min-height: 100dvh;
+  margin: var(--space-0);
+  color: var(--color-foreground);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: var(--target-size);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-foreground);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-accent-strong);
+  outline-offset: var(--focus-outline-offset);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input {
+  min-height: var(--target-size);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-foreground);
+  background: var(--color-background);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
 .app {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 48px 20px;
+  display: flex;
+  width: min(100%, var(--content-width));
+  min-height: 100dvh;
+  margin: var(--space-0) auto;
+  padding: max(var(--space-6), env(safe-area-inset-top))
+    max(var(--space-5), env(safe-area-inset-right))
+    max(var(--space-5), env(safe-area-inset-bottom))
+    max(var(--space-5), env(safe-area-inset-left));
+  flex-direction: column;
   text-align: center;
-  font-family: system-ui, sans-serif;
+}
+
+.app h1 {
+  margin: var(--space-0);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading);
+}
+
+.app-home h1 {
+  margin-top: clamp(var(--space-8), 15dvh, var(--space-16));
+  font-size: var(--font-size-display);
+}
+
+.home-tagline {
+  margin: var(--space-3) var(--space-0) var(--space-0);
+  color: var(--color-muted);
 }
 
 .actions,
 form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 320px;
-  margin: 24px auto;
+  gap: var(--space-3);
+  width: min(100%, var(--form-width));
+  margin: var(--space-6) auto;
 }
 
-button,
-input {
-  padding: 10px 12px;
-  font: inherit;
+.app-home .actions {
+  margin-top: auto;
+  margin-bottom: clamp(var(--space-12), 12dvh, var(--space-24));
+}
+
+.button-primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.button-secondary {
+  color: var(--color-accent-strong);
+  background: var(--color-background);
+  border-color: var(--color-accent);
+}
+
+.app > small {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
 }
 
 .participants {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  margin-top: 24px;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
 }
 
 .participant {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .participant span {
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: var(--participant-size);
+  height: var(--participant-size);
   place-items: center;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  font-weight: 700;
+  border: var(--border-width-emphasis) solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-bold);
 }
 
 .result {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-top: 24px;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
 .recipient {
-  font-size: 28px;
+  font-size: var(--font-size-heading);
 }
 
 .save-warning {
-  max-width: 360px;
+  max-width: var(--content-width);
+  color: var(--color-foreground);
   font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .app {
+    padding-top: var(--space-8);
+  }
 }
