@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-16T21:47:00-03:00
 Branch: agent/build
-Current slice: D1 3, step 0
-Last commit: 2b0d238 slice D1 2 step 1: add persistent Docker image
+Current slice: D1 3, step 2 of 2
+Last commit: pending
 
 ## Done
 - Switched the active spec to D1.
@@ -18,9 +18,11 @@ Last commit: 2b0d238 slice D1 2 step 1: add persistent Docker image
 - Passed lint, typecheck, unit tests, and e2e.
 - Slice D1 2 passed CI: 49943486729.
 - Marked Slice 2 [x] in D1 Deploy.
+- Added and validated Fly config for `friend-draw`, `/data`, and `/api/health`.
+- Kept deployment as a CI/manual boundary with no live deploy run.
 
 ## Next
-- Add Fly configuration for the existing friend-draw app.
+- Push the Fly config, wait for CI, and mark Slice 3 complete if green.
 
 ## Decisions made
 - Deploy branch is `agent/build`.
