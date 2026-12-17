@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T22:55:00-03:00
+Updated: 2026-12-16T22:56:00-03:00
 Branch: agent/build
-Current slice: U1 2, step 1 of 3
-Last commit: 9176151 slice U1 2 step 1: style mobile-friendly forms
+Current slice: U1 2, step 2 of 3
+Last commit: 0b65dbc slice U1 2 step 2: associate form validation errors
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -18,9 +18,11 @@ Last commit: 9176151 slice U1 2 step 1: style mobile-friendly forms
 - Marked U1 slice 1 [x].
 - Added full-width, touch-sized token-styled form fields and primary submit buttons.
 - lint, typecheck, unit, and e2e checks passed.
+- Linked name and room-code errors with adjacent inline text and `aria-describedby`.
+- Preserved existing duplicate-name and late-join messages; checks passed.
 
 ## Next
-- Associate validation messages with the relevant name or room-code field.
+- Add U3 browser tests for form dimensions, accessible errors, focus, and mobile overflow.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.
