@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-16T21:42:00-03:00
 Branch: agent/build
-Current slice: D1 2, step 0
-Last commit: 7efe3e0 docs: checkpoint D1 slice 1 verification
+Current slice: D1 2, step 3 of 3
+Last commit: pending
 
 ## Done
 - Switched the active spec to D1.
@@ -13,9 +13,12 @@ Last commit: 7efe3e0 docs: checkpoint D1 slice 1 verification
 - Added D1 production and browser coverage.
 - Slice D1 1 passed CI: 49180098677.
 - Marked Slice 1 [x] in D1 Deploy.
+- Added a multi-stage Dockerfile with native SQLite build dependencies.
+- Verified a Docker restart preserved a two-person room on `/data`.
+- Passed lint, typecheck, unit tests, and e2e.
 
 ## Next
-- Plan and implement D1 Slice 2: Container.
+- Push D1 Slice 2, wait for CI, and mark it complete if green.
 
 ## Decisions made
 - Deploy branch is `agent/build`.
