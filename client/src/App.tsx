@@ -205,7 +205,7 @@ export function App() {
           <label htmlFor="create-name">Your name</label>
           <input id="create-name" value={name} onChange={(event) => setName(event.target.value)} />
           {error && <p role="alert">{error}</p>}
-          <button type="submit">Create room</button>
+          <button className="button-primary" type="submit">Create room</button>
         </form>
       )}
       {view === "join" && (
@@ -215,7 +215,7 @@ export function App() {
           <label htmlFor="join-name">Your name</label>
           <input id="join-name" value={name} onChange={(event) => setName(event.target.value)} />
           {error && <p role="alert">{error}</p>}
-          <button type="submit">Join room</button>
+          <button className="button-primary" type="submit">Join room</button>
         </form>
       )}
       {view === "waiting" && room && (

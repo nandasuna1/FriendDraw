@@ -45,12 +45,33 @@ button:disabled {
 }
 
 input {
+  width: 100%;
   min-height: var(--target-size);
   padding: var(--space-3) var(--space-4);
   color: var(--color-foreground);
   background: var(--color-background);
   border: var(--border-width) solid var(--color-line);
   border-radius: var(--radius-control);
+  font-size: var(--font-size-body);
+}
+
+.app form {
+  text-align: left;
+}
+
+.app form label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.app form button {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.field-error {
+  margin: var(--space-0);
+  color: var(--color-error);
+  font-size: var(--font-size-small);
 }
 
 #root {
