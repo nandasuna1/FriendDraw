@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T23:03:00-03:00
+Updated: 2026-12-16T23:05:00-03:00
 Branch: agent/build
-Current slice: U1 3, step 1 of 4
-Last commit: bc956f7 slice U1 3 step 1: render drifting participant balls
+Current slice: U1 3, step 2 of 4
+Last commit: 4890c51 slice U1 3 step 2: add names and participant tiers
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -28,9 +28,12 @@ Last commit: bc956f7 slice U1 3 step 1: render drifting participant balls
 - Rendered initials as stable, name-derived drifting balls; current participant is yellow.
 - Added reduced-motion fallback and kept room code/count above the ball area.
 - Updated legacy tests to assert accessible names/initials; all checks passed.
+- Added hover/tap name reveals, a screen-reader participant list, size tiers, and polite join announcements.
+- Updated legacy draw-status assertions for the additional polite live region.
+- lint, typecheck, unit, and e2e checks passed.
 
 ## Next
-- Add hidden participant names, tap/hover labels, count-based sizing, and join announcements.
+- Implement creator start-button placement/explanation, then finish U4-U8/U11 tests and inspect waiting-room screenshots.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.
