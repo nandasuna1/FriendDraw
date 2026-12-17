@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T21:50:00-03:00
+Updated: 2026-12-16T21:53:00-03:00
 Branch: agent/build
-Current slice: D1 4, step 3 of 3
-Last commit: pending
+Current slice: D1 5, step 0
+Last commit: 88225f2 slice D1 4 step 1: add main-only Fly deploy pipeline
 
 ## Done
 - Switched the active spec to D1.
@@ -25,9 +25,11 @@ Last commit: pending
 - Added a `ci-pass` gate and main-only Fly deploy job.
 - Added a live `/api/health` smoke check after deploy.
 - Passed lint, typecheck, unit tests, and e2e.
+- Slice D1 4 passed CI: 49945075529.
+- Marked Slice 4 [x] in D1 Deploy.
 
 ## Next
-- Push the deploy pipeline, wait for CI, and mark Slice 4 complete if green.
+- Add and verify the live two-browser Playwright check.
 
 ## Decisions made
 - Deploy branch is `agent/build`.
