@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import type { CSSProperties, FormEvent } from "react";
 import "./styles/tokens.css";
 import "./App.css";
 
@@ -17,8 +17,34 @@ type BrowserMemory = {
   participantName: string;
   recipient?: string;
 };
+type ParticipantStyle = CSSProperties & {
+  "--ball-x": string;
+  "--ball-y": string;
+  "--drift-x": string;
+  "--drift-y": string;
+  "--drift-duration": string;
+  "--drift-delay": string;
+};
 
 const browserMemoryKey = "frienddraw.browser-memory";
+
+function getParticipantStyle(name: string): ParticipantStyle {
+  let hash = 0;
+  for (const character of name.toLowerCase()) {
+    hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+  }
+  const byte = (shift: number) => (hash >>> shift) & 0xff;
+  const drift = (value: number) => `${value % 25 - 12}px`;
+
+  return {
+    "--ball-x": `${25 + byte(0) % 51}%`,
+    "--ball-y": `${20 + byte(8) % 45}%`,
+    "--drift-x": drift(byte(16)),
+    "--drift-y": drift(byte(24)),
+    "--drift-duration": `${18 + byte(0) % 15}s`,
+    "--drift-delay": `-${byte(8) % 18}s`
+  };
+}
 
 function readBrowserMemory(): BrowserMemory | null {
   const saved = sessionStorage.getItem(browserMemoryKey) ?? localStorage.getItem(browserMemoryKey);
@@ -259,13 +285,23 @@ export function App() {
       )}
       {view === "waiting" && room && (
         <section className="waiting-room">
-          <h2>Waiting room</h2>
-          <p>Room code: <strong>{room.code}</strong></p>
-          <div className="participants" aria-label="Participants">
+          <header className="waiting-room-header">
+            <h2>Waiting room</h2>
+            <p>Room code: <strong>{room.code}</strong></p>
+            <p>{room.participants.length} people</p>
+          </header>
+          <div className="participants-stage" aria-label="Participants">
             {room.participants.map((participant) => (
-              <div className="participant" key={participant.name}>
-                <span>{participant.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}</span>
-                <small>{participant.name}</small>
+              <div
+                className={`participant${participant.name.toLowerCase() === name.toLowerCase() ? " participant-self" : ""}`}
+                key={participant.name}
+                style={getParticipantStyle(participant.name)}
+                role="img"
+                aria-label={participant.name}
+              >
+                <span className="participant-ball">
+                  {participant.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
+                </span>
               </div>
             ))}
           </div>

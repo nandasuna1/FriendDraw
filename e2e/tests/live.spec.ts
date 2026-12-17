@@ -20,7 +20,7 @@ test("D4: live waiting room updates across browsers", async ({ browser }) => {
   await joiner.getByLabel("Your name").fill("Leo");
   await joiner.getByRole("button", { name: "Join room" }).click();
 
-  await expect(creator.getByLabel("Participants").getByText("Leo"), {
+  await expect(creator.getByLabel("Participants").getByRole("img", { name: "Leo" }), {
     timeout: 2000
   }).toBeVisible();
 

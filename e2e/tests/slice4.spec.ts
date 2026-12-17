@@ -11,7 +11,7 @@ test("B6: Return to a room after refreshing", async ({ page, context }) => {
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Waiting room" })).toBeVisible();
-  await expect(page.getByText("Ana")).toBeVisible();
+  await expect(page.getByRole("img", { name: "Ana" })).toBeVisible();
 
   const codeText = await page.getByText(/Room code:/).textContent();
   const code = codeText?.replace("Room code:", "").trim();
