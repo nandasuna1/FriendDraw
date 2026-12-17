@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T21:47:00-03:00
+Updated: 2026-12-16T21:50:00-03:00
 Branch: agent/build
-Current slice: D1 3, step 2 of 2
-Last commit: pending
+Current slice: D1 4, step 0
+Last commit: 974957f slice D1 3 step 1: add Fly production config
 
 ## Done
 - Switched the active spec to D1.
@@ -20,9 +20,11 @@ Last commit: pending
 - Marked Slice 2 [x] in D1 Deploy.
 - Added and validated Fly config for `friend-draw`, `/data`, and `/api/health`.
 - Kept deployment as a CI/manual boundary with no live deploy run.
+- Slice D1 3 passed CI: 49944651706.
+- Marked Slice 3 [x] in D1 Deploy.
 
 ## Next
-- Push the Fly config, wait for CI, and mark Slice 3 complete if green.
+- Add the main-only CI deploy and live health smoke test.
 
 ## Decisions made
 - Deploy branch is `agent/build`.
