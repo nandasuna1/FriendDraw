@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T22:50:00-03:00
+Updated: 2026-12-16T22:51:00-03:00
 Branch: agent/build
-Current slice: U1 1, step 2 of 3
-Last commit: 1226ec7 slice U1 1 step 2: redesign the home screen
+Current slice: U1 1, step 3 of 3
+Last commit: 2509533 slice U1 1 step 3: verify responsive home screen
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -11,9 +11,12 @@ Last commit: 1226ec7 slice U1 1 step 2: redesign the home screen
 - Added a U1-specific slice prompt naming convention.
 - Added CSS tokens and token-based responsive base styles; lint, typecheck, unit, and e2e checks passed.
 - Redesigned the home title/tagline and large green/outlined actions for mobile.
+- Added U2 browser checks for styles, touch targets, keyboard focus, and widths 320/375/1280.
+- Inspected home screenshots at 375x667 and 1280x800.
+- Final slice 1 checks passed: lint, typecheck, test, e2e.
 
 ## Next
-- Add U2 Playwright coverage and inspect mobile/desktop screenshots.
+- Push agent/build and wait for CI before marking U1 slice 1 complete.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.
