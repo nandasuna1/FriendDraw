@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T21:42:00-03:00
+Updated: 2026-12-16T21:47:00-03:00
 Branch: agent/build
-Current slice: D1 2, step 3 of 3
-Last commit: pending
+Current slice: D1 3, step 0
+Last commit: 2b0d238 slice D1 2 step 1: add persistent Docker image
 
 ## Done
 - Switched the active spec to D1.
@@ -16,9 +16,11 @@ Last commit: pending
 - Added a multi-stage Dockerfile with native SQLite build dependencies.
 - Verified a Docker restart preserved a two-person room on `/data`.
 - Passed lint, typecheck, unit tests, and e2e.
+- Slice D1 2 passed CI: 49943486729.
+- Marked Slice 2 [x] in D1 Deploy.
 
 ## Next
-- Push D1 Slice 2, wait for CI, and mark it complete if green.
+- Add Fly configuration for the existing friend-draw app.
 
 ## Decisions made
 - Deploy branch is `agent/build`.

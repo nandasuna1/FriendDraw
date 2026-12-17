@@ -77,7 +77,7 @@ Make FriendDraw reachable on the internet at one URL, with data that survives re
 ## Build order
 Each slice is usable on its own and ends with green CI. Slice numbers continue from S1.
 1. [x] Single server: Fastify serves `client/dist` with SPA fallback, JSON 404 for `/api`, production `build` and `start` scripts, pino also logs to stdout in production. Covers D1, D2, D7 (locally).
-2. Container: Dockerfile (multi-stage, builds `better-sqlite3`), `DB_PATH` from env, runs locally with a mounted folder. Covers D3 (locally).
+2. [x] Container: Dockerfile (multi-stage, builds `better-sqlite3`), `DB_PATH` from env, runs locally with a mounted folder. Covers D3 (locally).
 3. First deploy: `fly.toml` (one machine, volume at `/data`, health check, internal port 3000), manual `fly deploy`. Covers D3, D4, D6 on the live URL.
 4. Deploy pipeline: deploy job in `ci.yml` after `ci-pass`, only on `main`, plus a smoke test that calls the live `/api/health`. Covers D5.
 5. Live check: Playwright test that runs against the live URL (two browsers, join, start draw). Covers D4 end to end.
