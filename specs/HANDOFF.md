@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-16T23:12:00-03:00
 Branch: agent/build
-Current slice: U1 4, step 3 of 4
-Last commit: 66b92a3 docs: checkpoint U1 slice 4 at step 1
+Current slice: U1 4, step 4 of 4
+Last commit: c1fd6b1 slice U1 4 step 2: audit screen layouts
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -40,9 +40,11 @@ Last commit: 66b92a3 docs: checkpoint U1 slice 4 at step 1
 - Created the U1 slice 4 prompt and added a focused result screen with fade-in and reduced-motion support.
 - Full local checks pass after the step 1 result change.
 - Audited existing 320, 375, and 1280 px styles and confirmed safe-area and no-overflow rules remain active.
+- Added U9-U12 Playwright checks and 375x667/1280x800 result screenshots.
+- Fixed reduced-motion result fade and confirmed all 21 e2e tests pass locally.
 
 ## Next
-- Add U9, U10, U11, and U12 verification and inspect result screenshots.
+- Push agent/build and wait for CI; mark slice 4 [x] if green.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.

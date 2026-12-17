@@ -351,6 +351,12 @@ form {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .recipient {
+    animation: none;
+  }
+}
+
 @media (min-width: 48rem) {
   .app {
     padding-top: var(--space-8);
