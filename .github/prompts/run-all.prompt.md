@@ -10,10 +10,10 @@ Start:
 1. Read specs/HANDOFF.md if it exists. It says where the last agent stopped.
 2. Read the active spec (see copilot-instructions.md) and specs/PLAN.md.
 3. Find the first slice not marked [x] in "Build order".
-4. Use .github/prompts/slice-d1-<N>.prompt.md for the D1 spec.
-   Keep existing slice-<N>.prompt.md files for S1.
-   If the D1 prompt does not exist, create it from the active spec and
-   specs/PLAN.md. Don't ask me to review it.
+4. For S1, use the existing .github/prompts/slice-<N>.prompt.md files.
+   For other specs, use .github/prompts/slice-<SPEC-ID-lower>-<N>.prompt.md
+   (for example, slice-d1-1.prompt.md). If missing, create the prompt from
+   the active spec and specs/PLAN.md. Don't ask me to review it.
 5. Work on the branch agent/build. Create it if missing. Never commit to main.
 
 Loop, for each step of the slice file:
