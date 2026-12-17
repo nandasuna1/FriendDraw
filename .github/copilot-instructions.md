@@ -17,7 +17,7 @@
 - If the request is ambiguous, ask one question max. Otherwise pick the simplest interpretation and state the assumption in one line.
 
 ## Spec
-- Active spec: specs/S1-frienddraw-v1.md. Read it before building.
+- Active spec: specs/D1-deploy.md. Read it before building.
 - Product description: specs/PLAN.md.
 - Build one slice from "Build order" at a time.
 - If code and spec disagree, ask me which one to change.
