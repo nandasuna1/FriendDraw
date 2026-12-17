@@ -234,6 +234,30 @@ form {
   left: auto;
 }
 
+.start-draw-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.start-draw-explanation {
+  margin: var(--space-0);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.start-draw-button {
+  width: 100%;
+}
+
+.start-draw-button:disabled {
+  color: var(--color-muted);
+  background: var(--color-line);
+  border-color: var(--color-line);
+  opacity: 1;
+}
+
 .participant:hover .participant-name,
 .participant:focus-visible .participant-name,
 .participant-name-visible {
@@ -305,5 +329,18 @@ form {
 @media (min-width: 48rem) {
   .app {
     padding-top: var(--space-8);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .start-draw-controls {
+    position: fixed;
+    right: max(var(--space-5), env(safe-area-inset-right));
+    bottom: max(var(--space-5), env(safe-area-inset-bottom));
+    left: max(var(--space-5), env(safe-area-inset-left));
+    z-index: 3;
+    margin: var(--space-0);
+    padding: var(--space-2);
+    background: var(--color-background);
   }
 }

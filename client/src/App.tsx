@@ -362,13 +362,21 @@ export function App() {
             {announcement}
           </p>
           {room.status === "waiting" && room.creatorName === name && (
-            <button
-              type="button"
-              disabled={room.participants.length < 3}
-              onClick={startDraw}
-            >
-              Start draw
-            </button>
+            <div className="start-draw-controls">
+              {room.participants.length < 3 && (
+                <p className="start-draw-explanation">
+                  Add {3 - room.participants.length} more {3 - room.participants.length === 1 ? "person" : "people"} to start.
+                </p>
+              )}
+              <button
+                className="button-primary start-draw-button"
+                type="button"
+                disabled={room.participants.length < 3}
+                onClick={startDraw}
+              >
+                Start draw
+              </button>
+            </div>
           )}
           {room.status === "started" && (
             <section className="result" aria-label="Your result">
