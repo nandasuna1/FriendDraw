@@ -20,7 +20,7 @@ test("D4: live waiting room updates across browsers", async ({ browser }) => {
   await joiner.getByLabel("Your name").fill("Leo");
   await joiner.getByRole("button", { name: "Join room" }).click();
 
-  await expect(creator.getByLabel("Participants").getByRole("img", { name: "Leo" }), {
+  await expect(creator.getByLabel("Participants").getByRole("button", { name: "Show name: Leo" }), {
     timeout: 2000
   }).toBeVisible();
 
@@ -39,7 +39,9 @@ test("D4: live waiting room updates across browsers", async ({ browser }) => {
   }).toBeEnabled();
 
   await creator.getByRole("button", { name: "Start draw" }).click();
-  await expect(joiner.getByRole("status"), { timeout: 2000 }).toHaveText("Draw started");
+  await expect(joiner.getByRole("status").filter({ hasText: "Draw started" }), {
+    timeout: 2000
+  }).toHaveText("Draw started");
 
   await creatorContext.close();
   await joinerContext.close();

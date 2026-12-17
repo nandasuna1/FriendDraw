@@ -11,7 +11,7 @@ test("B6: Return to a room after refreshing", async ({ page, context }) => {
 
   await page.reload();
   await expect(page.getByRole("heading", { name: "Waiting room" })).toBeVisible();
-  await expect(page.getByRole("img", { name: "Ana" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show name: Ana" })).toBeVisible();
 
   const codeText = await page.getByText(/Room code:/).textContent();
   const code = codeText?.replace("Room code:", "").trim();
@@ -39,7 +39,7 @@ test("B6: Return to a room after refreshing", async ({ page, context }) => {
   await samPage.getByRole("button", { name: "Join room" }).click();
 
   await page.getByRole("button", { name: "Start draw" }).click();
-  await expect(page.getByRole("status")).toHaveText("Draw started");
+  await expect(page.getByRole("status").filter({ hasText: "Draw started" })).toHaveText("Draw started");
 
   await leoPage.reload();
   await expect(leoPage.getByRole("heading", { name: "You got" })).toBeVisible();

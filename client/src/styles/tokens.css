@@ -39,6 +39,8 @@
   --form-width: 20rem;
   --viewport-min-width: 20rem;
   --participant-size: 4rem;
+  --participant-size-medium: 3.25rem;
+  --participant-size-small: 2.5rem;
   --stage-min-height: 18rem;
   --stage-max-height: 30rem;
   --target-size: 2.75rem;

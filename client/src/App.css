@@ -164,14 +164,29 @@ form {
   border-radius: var(--radius-control);
 }
 
+.participants-stage.participants-medium {
+  --participant-size: var(--participant-size-medium);
+}
+
+.participants-stage.participants-small {
+  --participant-size: var(--participant-size-small);
+}
+
 .participant {
   position: absolute;
   top: var(--ball-y);
   left: var(--ball-x);
   display: grid;
-  justify-items: center;
-  align-items: center;
-  gap: var(--space-2);
+  width: var(--participant-size);
+  height: var(--participant-size);
+  min-height: var(--space-0);
+  padding: var(--space-0);
+  place-items: center;
+  overflow: visible;
+  color: inherit;
+  background: transparent;
+  border: var(--space-0);
+  border-radius: var(--radius-pill);
   animation: drift var(--drift-duration) ease-in-out var(--drift-delay) infinite alternate;
 }
 
@@ -183,12 +198,68 @@ form {
   border-radius: var(--radius-pill);
   color: var(--color-on-accent);
   background: var(--color-accent);
+  font-size: var(--font-size-body);
   font-weight: var(--font-weight-bold);
+  animation: grow-in 0.3s ease-out both;
 }
 
 .participant-self .participant-ball {
   color: var(--color-foreground);
   background: var(--color-highlight);
+}
+
+.participant-name {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--space-2));
+  z-index: 2;
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-foreground);
+  background: var(--color-background);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-small);
+  width: max-content;
+  max-width: calc(100vw - var(--space-8));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease;
+}
+
+.participant-tooltip-left .participant-name {
+  right: calc(100% + var(--space-2));
+  left: auto;
+}
+
+.participant:hover .participant-name,
+.participant:focus-visible .participant-name,
+.participant-name-visible {
+  opacity: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  padding: var(--space-0);
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes drift {
@@ -205,8 +276,11 @@ form {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .participant {
+  .participant,
+  .participant-ball,
+  .participant-name {
     animation: none;
+    transition: none;
   }
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 import "./styles/tokens.css";
 import "./App.css";
@@ -81,8 +81,12 @@ export function App() {
   const [room, setRoom] = useState<Room | null>(null);
   const [error, setError] = useState("");
   const [fieldError, setFieldError] = useState<"name" | "code" | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const [revealedParticipant, setRevealedParticipant] = useState<string | null>(null);
   const [recipient, setRecipient] = useState("");
   const [copied, setCopied] = useState(false);
+  const participantNames = useRef<Set<string>>(new Set());
+  const revealTimeout = useRef<number | null>(null);
 
   useEffect(() => {
     fetch("/api/health")
@@ -118,12 +122,28 @@ export function App() {
 
   useEffect(() => {
     if (view !== "waiting" || !room) return;
+    participantNames.current = new Set(
+      room.participants.map((participant) => participant.name.toLowerCase())
+    );
+    setAnnouncement("");
     const events = new EventSource(`/api/rooms/${room.code}/events`);
     events.onmessage = (event) => {
-      setRoom(JSON.parse(event.data) as Room);
+      const updatedRoom = JSON.parse(event.data) as Room;
+      const joinedNames = updatedRoom.participants
+        .map((participant) => participant.name)
+        .filter((participantName) => !participantNames.current.has(participantName.toLowerCase()));
+      participantNames.current = new Set(
+        updatedRoom.participants.map((participant) => participant.name.toLowerCase())
+      );
+      if (joinedNames.length > 0) setAnnouncement(`${joinedNames.join(", ")} joined`);
+      setRoom(updatedRoom);
     };
     return () => events.close();
   }, [room?.code, view]);
+
+  useEffect(() => () => {
+    if (revealTimeout.current !== null) window.clearTimeout(revealTimeout.current);
+  }, []);
 
   useEffect(() => {
     if (view !== "waiting" || room?.status !== "started" || !name) return;
@@ -147,6 +167,15 @@ export function App() {
     if (fieldError !== field) return;
     setFieldError(null);
     setError("");
+  }
+
+  function revealParticipantName(participantName: string) {
+    setRevealedParticipant(participantName);
+    if (revealTimeout.current !== null) window.clearTimeout(revealTimeout.current);
+    revealTimeout.current = window.setTimeout(() => {
+      setRevealedParticipant((current) => current === participantName ? null : current);
+      revealTimeout.current = null;
+    }, 2200);
   }
 
   async function createRoom(event: FormEvent<HTMLFormElement>) {
@@ -290,21 +319,48 @@ export function App() {
             <p>Room code: <strong>{room.code}</strong></p>
             <p>{room.participants.length} people</p>
           </header>
-          <div className="participants-stage" aria-label="Participants">
-            {room.participants.map((participant) => (
-              <div
-                className={`participant${participant.name.toLowerCase() === name.toLowerCase() ? " participant-self" : ""}`}
-                key={participant.name}
-                style={getParticipantStyle(participant.name)}
-                role="img"
-                aria-label={participant.name}
-              >
-                <span className="participant-ball">
-                  {participant.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
-                </span>
-              </div>
-            ))}
+          <div
+            className={`participants-stage ${
+              room.participants.length > 25
+                ? "participants-small"
+                : room.participants.length > 10
+                  ? "participants-medium"
+                  : ""
+            }`}
+            aria-label="Participants"
+          >
+            {room.participants.map((participant) => {
+              const style = getParticipantStyle(participant.name);
+              const isSelf = participant.name.toLowerCase() === name.toLowerCase();
+              const tooltipLeft = Number.parseInt(style["--ball-x"], 10) > 58;
+              return (
+                <button
+                  className={`participant${isSelf ? " participant-self" : ""}${tooltipLeft ? " participant-tooltip-left" : ""}`}
+                  key={participant.name}
+                  style={style}
+                  type="button"
+                  aria-label={`Show name: ${participant.name}`}
+                  onClick={() => revealParticipantName(participant.name)}
+                >
+                  <span className="participant-ball">
+                    {participant.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
+                  </span>
+                  <span
+                    className={`participant-name${revealedParticipant === participant.name ? " participant-name-visible" : ""}`}
+                    aria-hidden="true"
+                  >
+                    {participant.name}
+                  </span>
+                </button>
+              );
+            })}
           </div>
+          <ul className="visually-hidden" aria-label="All participant names">
+            {room.participants.map((participant) => <li key={participant.name}>{participant.name}</li>)}
+          </ul>
+          <p className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
+            {announcement}
+          </p>
           {room.status === "waiting" && room.creatorName === name && (
             <button
               type="button"

@@ -8,7 +8,7 @@ test("B1: Create a room", async ({ page }) => {
 
   await expect(page.getByRole("heading", { name: "Waiting room" })).toBeVisible();
   await expect(page.getByText(/Room code:/)).toBeVisible();
-  await expect(page.getByRole("img", { name: "Ana" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show name: Ana" })).toBeVisible();
 });
 
 test("B2: Join a room", async ({ page, context }) => {
