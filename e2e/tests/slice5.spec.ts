@@ -20,7 +20,7 @@ test("B7: Enforce room rules", async ({ page, context }) => {
   }
 
   await page.getByRole("button", { name: "Start draw" }).click();
-  await expect(page.getByRole("status")).toHaveText("Draw started");
+  await expect(page.getByRole("status").filter({ hasText: "Draw started" })).toHaveText("Draw started");
 
   const latePage = await context.newPage();
   await latePage.goto("/");

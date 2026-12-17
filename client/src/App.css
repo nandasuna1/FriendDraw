@@ -1,64 +1,377 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: var(--viewport-min-width);
+  background: var(--color-background);
+}
+
+body {
+  min-width: var(--viewport-min-width);
+  min-height: 100dvh;
+  margin: var(--space-0);
+  color: var(--color-foreground);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: var(--target-size);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-foreground);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: var(--focus-outline-width) solid var(--color-accent-strong);
+  outline-offset: var(--focus-outline-offset);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input {
+  width: 100%;
+  min-height: var(--target-size);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-foreground);
+  background: var(--color-background);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body);
+}
+
+.app form {
+  text-align: left;
+}
+
+.app form label {
+  font-weight: var(--font-weight-semibold);
+}
+
+.app form button {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.field-error {
+  margin: var(--space-0);
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
 .app {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 48px 20px;
+  display: flex;
+  width: min(100%, var(--content-width));
+  min-height: 100dvh;
+  margin: var(--space-0) auto;
+  padding: max(var(--space-6), env(safe-area-inset-top))
+    max(var(--space-5), env(safe-area-inset-right))
+    max(var(--space-5), env(safe-area-inset-bottom))
+    max(var(--space-5), env(safe-area-inset-left));
+  flex-direction: column;
   text-align: center;
-  font-family: system-ui, sans-serif;
+}
+
+.app h1 {
+  margin: var(--space-0);
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading);
+}
+
+.app-home h1 {
+  margin-top: clamp(var(--space-8), 15dvh, var(--space-16));
+  font-size: var(--font-size-display);
+}
+
+.home-tagline {
+  margin: var(--space-3) var(--space-0) var(--space-0);
+  color: var(--color-muted);
 }
 
 .actions,
 form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 320px;
-  margin: 24px auto;
+  gap: var(--space-3);
+  width: min(100%, var(--form-width));
+  margin: var(--space-6) auto;
 }
 
-button,
-input {
-  padding: 10px 12px;
-  font: inherit;
+.app-home .actions {
+  margin-top: auto;
+  margin-bottom: clamp(var(--space-12), 12dvh, var(--space-24));
 }
 
-.participants {
+.button-primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.button-secondary {
+  color: var(--color-accent-strong);
+  background: var(--color-background);
+  border-color: var(--color-accent);
+}
+
+.app > small {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.waiting-room {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 24px;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.waiting-room-header {
+  position: relative;
+  z-index: 1;
+}
+
+.waiting-room-header p {
+  margin: var(--space-2) var(--space-0) var(--space-0);
+  color: var(--color-muted);
+}
+
+.participants-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(var(--stage-min-height), 50dvh, var(--stage-max-height));
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: var(--radius-control);
+}
+
+.participants-stage.participants-medium {
+  --participant-size: var(--participant-size-medium);
+}
+
+.participants-stage.participants-small {
+  --participant-size: var(--participant-size-small);
 }
 
 .participant {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  position: absolute;
+  top: var(--ball-y);
+  left: var(--ball-x);
+  display: grid;
+  width: var(--participant-size);
+  height: var(--participant-size);
+  min-height: var(--space-0);
+  padding: var(--space-0);
+  place-items: center;
+  overflow: visible;
+  color: inherit;
+  background: transparent;
+  border: var(--space-0);
+  border-radius: var(--radius-pill);
+  animation: drift var(--drift-duration) ease-in-out var(--drift-delay) infinite alternate;
 }
 
-.participant span {
+.participant-ball {
   display: grid;
-  width: 64px;
-  height: 64px;
+  width: var(--participant-size);
+  height: var(--participant-size);
   place-items: center;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  font-weight: 700;
+  border-radius: var(--radius-pill);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  animation: grow-in 0.3s ease-out both;
+}
+
+.participant-self .participant-ball {
+  color: var(--color-foreground);
+  background: var(--color-highlight);
+}
+
+.participant-name {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--space-2));
+  z-index: 2;
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-foreground);
+  background: var(--color-background);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-small);
+  width: max-content;
+  max-width: calc(100vw - var(--space-8));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease;
+}
+
+.participant-tooltip-left .participant-name {
+  right: calc(100% + var(--space-2));
+  left: auto;
+}
+
+.start-draw-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.start-draw-explanation {
+  margin: var(--space-0);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.start-draw-button {
+  width: 100%;
+}
+
+.start-draw-button:disabled {
+  color: var(--color-muted);
+  background: var(--color-line);
+  border-color: var(--color-line);
+  opacity: 1;
+}
+
+.participant:hover .participant-name,
+.participant:focus-visible .participant-name,
+.participant-name-visible {
+  opacity: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  padding: var(--space-0);
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-50%, -50%);
+  }
+
+  to {
+    transform: translate(
+      calc(-50% + var(--drift-x)),
+      calc(-50% + var(--drift-y))
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .participant,
+  .participant-ball,
+  .participant-name,
+  .recipient {
+    animation: none;
+    transition: none;
+  }
 }
 
 .result {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-top: 24px;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 0;
 }
 
 .recipient {
-  font-size: 28px;
+  max-width: 100%;
+  font-size: var(--font-size-heading);
+  overflow-wrap: anywhere;
+  animation: result-fade-in 0.35s ease-out both;
 }
 
 .save-warning {
-  max-width: 360px;
-  font-weight: 700;
+  max-width: min(100%, var(--content-width));
+  margin: var(--space-0);
+  color: var(--color-foreground);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+.result button {
+  width: min(100%, var(--form-width));
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+@keyframes result-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipient {
+    animation: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .app {
+    padding-top: var(--space-8);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .start-draw-controls {
+    position: fixed;
+    right: max(var(--space-5), env(safe-area-inset-right));
+    bottom: max(var(--space-5), env(safe-area-inset-bottom));
+    left: max(var(--space-5), env(safe-area-inset-left));
+    z-index: 3;
+    margin: var(--space-0);
+    padding: var(--space-2);
+    background: var(--color-background);
+  }
 }

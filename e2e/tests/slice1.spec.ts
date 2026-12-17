@@ -8,7 +8,7 @@ test("B1: Create a room", async ({ page }) => {
 
   await expect(page.getByRole("heading", { name: "Waiting room" })).toBeVisible();
   await expect(page.getByText(/Room code:/)).toBeVisible();
-  await expect(page.getByText("Ana")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show name: Ana" })).toBeVisible();
 });
 
 test("B2: Join a room", async ({ page, context }) => {
@@ -53,7 +53,8 @@ test("B3: View the waiting room", async ({ page, context }) => {
   await joinPage.getByRole("button", { name: "Join room" }).click();
 
   const participants = page.getByLabel("Participants");
-  await expect(participants.getByText("Ana")).toBeVisible();
-  await expect(participants.getByText("Leo")).toBeVisible();
+  const balls = participants.locator(".participant-ball");
+  await expect(balls).toHaveCount(2);
+  await expect(balls).toContainText(["A", "L"]);
   await expect(participants.locator(".participant")).toHaveCount(2);
 });

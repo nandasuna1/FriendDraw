@@ -24,7 +24,7 @@ test("B4: Start the draw", async ({ page, context }) => {
 
   await expect(page.getByRole("button", { name: "Start draw" })).toBeEnabled();
   await page.getByRole("button", { name: "Start draw" }).click();
-  await expect(page.getByRole("status")).toHaveText("Draw started");
+  await expect(page.getByRole("status").filter({ hasText: "Draw started" })).toHaveText("Draw started");
 
   const latePage = await context.newPage();
   await latePage.goto("/");
