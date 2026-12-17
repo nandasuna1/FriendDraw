@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T22:52:00-03:00
+Updated: 2026-12-16T22:55:00-03:00
 Branch: agent/build
-Current slice: U1 2, step 0 of 3
-Last commit: 13dd9b7 docs: checkpoint U1 slice 1 verification
+Current slice: U1 2, step 1 of 3
+Last commit: 9176151 slice U1 2 step 1: style mobile-friendly forms
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -16,9 +16,11 @@ Last commit: 13dd9b7 docs: checkpoint U1 slice 1 verification
 - Final slice 1 checks passed: lint, typecheck, test, e2e.
 - Slice U1 1 passed CI: 49954057046.
 - Marked U1 slice 1 [x].
+- Added full-width, touch-sized token-styled form fields and primary submit buttons.
+- lint, typecheck, unit, and e2e checks passed.
 
 ## Next
-- Build U1 slice 2: forms, shared buttons, inputs, and error text.
+- Associate validation messages with the relevant name or room-code field.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.
