@@ -2,7 +2,7 @@
 Updated: 2026-12-16T23:12:00-03:00
 Branch: agent/build
 Current slice: U1 4, step 1 of 4
-Last commit: pending
+Last commit: pending step 1
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -37,9 +37,11 @@ Last commit: pending
 - Inspected waiting-room screenshots at 375x667 and 1280x800.
 - Full local checks pass with 17 e2e tests.
 - Marked U1 slice 3 [x] after CI run 49958121179 passed.
+- Created the U1 slice 4 prompt and added a focused result screen with fade-in and reduced-motion support.
+- Full local checks pass after the step 1 result change.
 
 ## Next
-- Build U1 slice 4 step 1: result screen.
+- Audit all screens at 320, 375, and 1280 px and fix overflow or safe-area issues.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.

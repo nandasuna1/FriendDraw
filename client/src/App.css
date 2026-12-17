@@ -302,7 +302,8 @@ form {
 @media (prefers-reduced-motion: reduce) {
   .participant,
   .participant-ball,
-  .participant-name {
+  .participant-name,
+  .recipient {
     animation: none;
     transition: none;
   }
@@ -310,20 +311,44 @@ form {
 
 .result {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-3);
-  margin-top: var(--space-6);
+  min-height: 0;
 }
 
 .recipient {
+  max-width: 100%;
   font-size: var(--font-size-heading);
+  overflow-wrap: anywhere;
+  animation: result-fade-in 0.35s ease-out both;
 }
 
 .save-warning {
-  max-width: var(--content-width);
+  max-width: min(100%, var(--content-width));
+  margin: var(--space-0);
   color: var(--color-foreground);
-  font-weight: 700;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+.result button {
+  width: min(100%, var(--form-width));
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+@keyframes result-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @media (min-width: 48rem) {

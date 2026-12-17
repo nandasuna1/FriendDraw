@@ -314,53 +314,57 @@ export function App() {
       )}
       {view === "waiting" && room && (
         <section className="waiting-room">
-          <header className="waiting-room-header">
-            <h2>Waiting room</h2>
-            <p>Room code: <strong>{room.code}</strong></p>
-            <p>{room.participants.length} people</p>
-          </header>
-          <div
-            className={`participants-stage ${
-              room.participants.length > 25
-                ? "participants-small"
-                : room.participants.length > 10
-                  ? "participants-medium"
-                  : ""
-            }`}
-            aria-label="Participants"
-          >
-            {room.participants.map((participant) => {
-              const style = getParticipantStyle(participant.name);
-              const isSelf = participant.name.toLowerCase() === name.toLowerCase();
-              const tooltipLeft = Number.parseInt(style["--ball-x"], 10) > 58;
-              return (
-                <button
-                  className={`participant${isSelf ? " participant-self" : ""}${tooltipLeft ? " participant-tooltip-left" : ""}`}
-                  key={participant.name}
-                  style={style}
-                  type="button"
-                  aria-label={`Show name: ${participant.name}`}
-                  onClick={() => revealParticipantName(participant.name)}
-                >
-                  <span className="participant-ball">
-                    {participant.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
-                  </span>
-                  <span
-                    className={`participant-name${revealedParticipant === participant.name ? " participant-name-visible" : ""}`}
-                    aria-hidden="true"
-                  >
-                    {participant.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <ul className="visually-hidden" aria-label="All participant names">
-            {room.participants.map((participant) => <li key={participant.name}>{participant.name}</li>)}
-          </ul>
-          <p className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
-            {announcement}
-          </p>
+          {room.status === "waiting" && (
+            <>
+              <header className="waiting-room-header">
+                <h2>Waiting room</h2>
+                <p>Room code: <strong>{room.code}</strong></p>
+                <p>{room.participants.length} people</p>
+              </header>
+              <div
+                className={`participants-stage ${
+                  room.participants.length > 25
+                    ? "participants-small"
+                    : room.participants.length > 10
+                      ? "participants-medium"
+                      : ""
+                }`}
+                aria-label="Participants"
+              >
+                {room.participants.map((participant) => {
+                  const style = getParticipantStyle(participant.name);
+                  const isSelf = participant.name.toLowerCase() === name.toLowerCase();
+                  const tooltipLeft = Number.parseInt(style["--ball-x"], 10) > 58;
+                  return (
+                    <button
+                      className={`participant${isSelf ? " participant-self" : ""}${tooltipLeft ? " participant-tooltip-left" : ""}`}
+                      key={participant.name}
+                      style={style}
+                      type="button"
+                      aria-label={`Show name: ${participant.name}`}
+                      onClick={() => revealParticipantName(participant.name)}
+                    >
+                      <span className="participant-ball">
+                        {participant.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()}
+                      </span>
+                      <span
+                        className={`participant-name${revealedParticipant === participant.name ? " participant-name-visible" : ""}`}
+                        aria-hidden="true"
+                      >
+                        {participant.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <ul className="visually-hidden" aria-label="All participant names">
+                {room.participants.map((participant) => <li key={participant.name}>{participant.name}</li>)}
+              </ul>
+              <p className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
+                {announcement}
+              </p>
+            </>
+          )}
           {room.status === "waiting" && room.creatorName === name && (
             <div className="start-draw-controls">
               {room.participants.length < 3 && (
