@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-16T21:53:00-03:00
 Branch: agent/build
-Current slice: D1 5, step 0
-Last commit: 88225f2 slice D1 4 step 1: add main-only Fly deploy pipeline
+Current slice: D1 5, step 3 of 3
+Last commit: pending
 
 ## Done
 - Switched the active spec to D1.
@@ -27,9 +27,12 @@ Last commit: 88225f2 slice D1 4 step 1: add main-only Fly deploy pipeline
 - Passed lint, typecheck, unit tests, and e2e.
 - Slice D1 4 passed CI: 49945075529.
 - Marked Slice 4 [x] in D1 Deploy.
+- Added a live Playwright test for two-browser join and draw updates.
+- Added `LIVE_URL`-guarded `e2e:live` scripts.
+- Passed normal and local live Playwright verification.
 
 ## Next
-- Add and verify the live two-browser Playwright check.
+- Push the live test, wait for CI, and mark Slice 5 complete if green.
 
 ## Decisions made
 - Deploy branch is `agent/build`.
