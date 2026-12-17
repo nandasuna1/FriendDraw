@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T23:12:00-03:00
+Updated: 2026-12-16T23:25:00-03:00
 Branch: agent/build
-Current slice: U1 4, step 4 of 4
-Last commit: 2e01a64 slice U1 4 step 3: verify result and accessibility
+Current slice: U1 4, complete
+Last commit: ee6863b docs: checkpoint U1 slice 4 at step 3
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -42,9 +42,10 @@ Last commit: 2e01a64 slice U1 4 step 3: verify result and accessibility
 - Audited existing 320, 375, and 1280 px styles and confirmed safe-area and no-overflow rules remain active.
 - Added U9-U12 Playwright checks and 375x667/1280x800 result screenshots.
 - Fixed reduced-motion result fade and confirmed all 21 e2e tests pass locally.
+- Marked U1 slice 4 [x] after CI run 49958409727 passed.
 
 ## Next
-- Push agent/build and wait for CI; mark slice 4 [x] if green.
+- No remaining U1 slices.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.

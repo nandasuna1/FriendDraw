@@ -105,7 +105,7 @@ Each slice ends with green CI and keeps all existing tests passing. Slice number
 1. [x] Tokens and home: the tokens file, base styles, and the home screen. Covers U1, U2, U10, U12 (home only).
 2. [x] Forms and shared pieces: create and join screens, buttons, inputs, error text. Covers U3, U10, U12.
 3. [x] Waiting room: balls, drifting, join animation, sizes, names on tap, creator's start button. Covers U4, U5, U6, U7, U8, U11.
-4. Result and audit: result screen, then a check of every screen at 320, 375 and 1280 px width. Covers U9, U10, U11, U12.
+4. [x] Result and audit: result screen, then a check of every screen at 320, 375 and 1280 px width. Covers U9, U10, U11, U12.
 
 ## Verification
 - Playwright tests named by behavior (U2, U3, U4, ...), each running at a 375 x 667 viewport, plus one at 1280 x 800.
