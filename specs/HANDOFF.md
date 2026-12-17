@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-16T21:50:00-03:00
 Branch: agent/build
-Current slice: D1 4, step 0
-Last commit: 974957f slice D1 3 step 1: add Fly production config
+Current slice: D1 4, step 3 of 3
+Last commit: pending
 
 ## Done
 - Switched the active spec to D1.
@@ -22,9 +22,12 @@ Last commit: 974957f slice D1 3 step 1: add Fly production config
 - Kept deployment as a CI/manual boundary with no live deploy run.
 - Slice D1 3 passed CI: 49944651706.
 - Marked Slice 3 [x] in D1 Deploy.
+- Added a `ci-pass` gate and main-only Fly deploy job.
+- Added a live `/api/health` smoke check after deploy.
+- Passed lint, typecheck, unit tests, and e2e.
 
 ## Next
-- Add the main-only CI deploy and live health smoke test.
+- Push the deploy pipeline, wait for CI, and mark Slice 4 complete if green.
 
 ## Decisions made
 - Deploy branch is `agent/build`.
