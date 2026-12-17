@@ -1,4 +1,5 @@
 import Fastify from "fastify";
+import fastifyStatic from "@fastify/static";
 import pino from "pino";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -10,12 +11,21 @@ import { RoomStore } from "./room-store";
 const logPath = fileURLToPath(new URL("../../logs/app.log", import.meta.url));
 mkdirSync(dirname(logPath), { recursive: true });
 
-const logger = pino(
-  { level: "info" },
-  pino.destination({ dest: logPath, mkdir: true, sync: false })
-);
+const fileStream = pino.destination({ dest: logPath, mkdir: true, sync: false });
+const loggerStream =
+  process.env.NODE_ENV === "production"
+    ? pino.multistream([
+        { stream: fileStream },
+        { stream: process.stdout }
+      ])
+    : fileStream;
+const logger = pino({ level: "info" }, loggerStream);
 
-export function buildApp(options: { dbPath?: string; now?: () => number } = {}) {
+export function buildApp(options: {
+  dbPath?: string;
+  now?: () => number;
+  serveClient?: boolean;
+} = {}) {
   const app = Fastify({
     loggerInstance: logger
   });
@@ -154,6 +164,27 @@ export function buildApp(options: { dbPath?: string; now?: () => number } = {}) 
   app.addHook("onClose", async () => {
     store.close();
   });
+
+  if (options.serveClient) {
+    const clientRoot = fileURLToPath(new URL("../../client/dist", import.meta.url));
+    app.register(fastifyStatic, {
+      root: clientRoot,
+      wildcard: false
+    });
+    app.setNotFoundHandler((request, reply) => {
+      if (request.url.startsWith("/api")) {
+        return reply.code(404).send({ error: "Not found" });
+      }
+      return reply.sendFile("index.html");
+    });
+  } else {
+    app.setNotFoundHandler((request, reply) => {
+      if (request.url.startsWith("/api")) {
+        return reply.code(404).send({ error: "Not found" });
+      }
+      return reply.code(404).send({ error: "Not found" });
+    });
+  }
 
   return app;
 }

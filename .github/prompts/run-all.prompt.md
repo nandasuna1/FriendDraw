@@ -10,8 +10,10 @@ Start:
 1. Read specs/HANDOFF.md if it exists. It says where the last agent stopped.
 2. Read the active spec (see copilot-instructions.md) and specs/PLAN.md.
 3. Find the first slice not marked [x] in "Build order".
-4. If .github/prompts/slice-<N>.prompt.md doesn't exist, create it using the
-   rules in plan-slice.prompt.md. Don't ask me to review it.
+4. Use .github/prompts/slice-d1-<N>.prompt.md for the D1 spec.
+   Keep existing slice-<N>.prompt.md files for S1.
+   If the D1 prompt does not exist, create it from the active spec and
+   specs/PLAN.md. Don't ask me to review it.
 5. Work on the branch agent/build. Create it if missing. Never commit to main.
 
 Loop, for each step of the slice file:
@@ -87,6 +89,6 @@ Rules:
 - Never use --force.
 - Don't edit ci.yml, the workflow permissions or branch rules to make CI pass.
   Fix the code or the tests instead. If the pipeline itself looks broken, stop
-  with reason A.
+  with reason A. Exception: the deploy job that the active spec's slice explicitly asks for.
 - Don't change the stack or add dependencies the steps don't need.
 - Keep replies to one line per step while working.

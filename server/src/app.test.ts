@@ -16,6 +16,21 @@ describe("GET /api/health", () => {
   });
 });
 
+describe("HTTP fallback", () => {
+  it("returns JSON for unknown API paths", async () => {
+    const app = buildApp({ dbPath: ":memory:" });
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/api/missing"
+    });
+
+    expect(response.statusCode).toBe(404);
+    expect(response.json()).toEqual({ error: "Not found" });
+    await app.close();
+  });
+});
+
 describe("RoomStore", () => {
   it("creates a room with the creator as participant", () => {
     const store = new RoomStore();
