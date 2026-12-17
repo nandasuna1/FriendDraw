@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T22:57:00-03:00
+Updated: 2026-12-16T22:58:00-03:00
 Branch: agent/build
-Current slice: U1 2, step 3 of 3
-Last commit: a4b0730 slice U1 2 step 3: verify accessible forms
+Current slice: U1 3, step 0 of 4
+Last commit: 499ae7e docs: checkpoint U1 slice 2 verification
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -23,9 +23,11 @@ Last commit: a4b0730 slice U1 2 step 3: verify accessible forms
 - Added U3 coverage for 16px fields, touch targets, focus, errors, and 320px overflow.
 - Inspected create/join screenshots at 375x667 and 1280x800.
 - Final slice 2 checks passed: lint, typecheck, test, e2e.
+- Slice U1 2 passed CI: 49954985100.
+- Marked U1 slice 2 [x].
 
 ## Next
-- Push U1 slice 2 and wait for CI before marking complete.
+- Build U1 slice 3: waiting-room balls, motion, names, and start control.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.

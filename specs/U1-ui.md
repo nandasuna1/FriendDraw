@@ -103,7 +103,7 @@ Give FriendDraw a minimalist, white look with one accent color, built mobile fir
 ## Build order
 Each slice ends with green CI and keeps all existing tests passing. Slice numbers continue from the last spec.
 1. [x] Tokens and home: the tokens file, base styles, and the home screen. Covers U1, U2, U10, U12 (home only).
-2. Forms and shared pieces: create and join screens, buttons, inputs, error text. Covers U3, U10, U12.
+2. [x] Forms and shared pieces: create and join screens, buttons, inputs, error text. Covers U3, U10, U12.
 3. Waiting room: balls, drifting, join animation, sizes, names on tap, creator's start button. Covers U4, U5, U6, U7, U8, U11.
 4. Result and audit: result screen, then a check of every screen at 320, 375 and 1280 px width. Covers U9, U10, U11, U12.
 
