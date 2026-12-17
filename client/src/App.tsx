@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import "./styles/tokens.css";
 import "./App.css";
 
 type Participant = { name: string };
@@ -184,13 +185,20 @@ export function App() {
   }
 
   return (
-    <main className="app">
+    <main className={`app${view === "home" ? " app-home" : ""}`}>
       <h1>FriendDraw</h1>
       {view === "home" && (
-        <div className="actions">
-          <button type="button" onClick={() => setView("create")}>Create a draw</button>
-          <button type="button" onClick={() => setView("join")}>Enter a room code</button>
-        </div>
+        <>
+          <p className="home-tagline">A simple way to draw names with friends.</p>
+          <div className="actions">
+            <button className="button-primary" type="button" onClick={() => setView("create")}>
+              Create a draw
+            </button>
+            <button className="button-secondary" type="button" onClick={() => setView("join")}>
+              Enter a room code
+            </button>
+          </div>
+        </>
       )}
       {view === "create" && (
         <form onSubmit={createRoom}>
