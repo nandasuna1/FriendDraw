@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T22:58:00-03:00
+Updated: 2026-12-16T23:03:00-03:00
 Branch: agent/build
-Current slice: U1 3, step 0 of 4
-Last commit: 499ae7e docs: checkpoint U1 slice 2 verification
+Current slice: U1 3, step 1 of 4
+Last commit: bc956f7 slice U1 3 step 1: render drifting participant balls
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -25,9 +25,12 @@ Last commit: 499ae7e docs: checkpoint U1 slice 2 verification
 - Final slice 2 checks passed: lint, typecheck, test, e2e.
 - Slice U1 2 passed CI: 49954985100.
 - Marked U1 slice 2 [x].
+- Rendered initials as stable, name-derived drifting balls; current participant is yellow.
+- Added reduced-motion fallback and kept room code/count above the ball area.
+- Updated legacy tests to assert accessible names/initials; all checks passed.
 
 ## Next
-- Build U1 slice 3: waiting-room balls, motion, names, and start control.
+- Add hidden participant names, tap/hover labels, count-based sizing, and join announcements.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.
