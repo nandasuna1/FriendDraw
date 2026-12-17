@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T22:56:00-03:00
+Updated: 2026-12-16T22:57:00-03:00
 Branch: agent/build
-Current slice: U1 2, step 2 of 3
-Last commit: 0b65dbc slice U1 2 step 2: associate form validation errors
+Current slice: U1 2, step 3 of 3
+Last commit: a4b0730 slice U1 2 step 3: verify accessible forms
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -20,9 +20,12 @@ Last commit: 0b65dbc slice U1 2 step 2: associate form validation errors
 - lint, typecheck, unit, and e2e checks passed.
 - Linked name and room-code errors with adjacent inline text and `aria-describedby`.
 - Preserved existing duplicate-name and late-join messages; checks passed.
+- Added U3 coverage for 16px fields, touch targets, focus, errors, and 320px overflow.
+- Inspected create/join screenshots at 375x667 and 1280x800.
+- Final slice 2 checks passed: lint, typecheck, test, e2e.
 
 ## Next
-- Add U3 browser tests for form dimensions, accessible errors, focus, and mobile overflow.
+- Push U1 slice 2 and wait for CI before marking complete.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.
