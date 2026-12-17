@@ -80,7 +80,7 @@ Each slice is usable on its own and ends with green CI. Slice numbers continue f
 2. [x] Container: Dockerfile (multi-stage, builds `better-sqlite3`), `DB_PATH` from env, runs locally with a mounted folder. Covers D3 (locally).
 3. [x] First deploy: `fly.toml` (one machine, volume at `/data`, health check, internal port 3000), manual `fly deploy`. Covers D3, D4, D6 on the live URL.
 4. [x] Deploy pipeline: deploy job in `ci.yml` after `ci-pass`, only on `main`, plus a smoke test that calls the live `/api/health`. Covers D5.
-5. Live check: Playwright test that runs against the live URL (two browsers, join, start draw). Covers D4 end to end.
+5. [x] Live check: Playwright test that runs against the live URL (two browsers, join, start draw). Covers D4 end to end.
 
 ## Open questions
 - No open questions

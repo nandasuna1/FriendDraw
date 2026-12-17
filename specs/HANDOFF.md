@@ -1,8 +1,8 @@
 # Handoff
-Updated: 2026-12-16T21:53:00-03:00
+Updated: 2026-12-16T21:55:00-03:00
 Branch: agent/build
-Current slice: D1 5, step 3 of 3
-Last commit: pending
+Current slice: none
+Last commit: 5b34057 slice D1 5 step 1: add live two-browser Playwright check
 
 ## Done
 - Switched the active spec to D1.
@@ -30,9 +30,11 @@ Last commit: pending
 - Added a live Playwright test for two-browser join and draw updates.
 - Added `LIVE_URL`-guarded `e2e:live` scripts.
 - Passed normal and local live Playwright verification.
+- Slice D1 5 passed CI: 49945438593.
+- Marked every D1 Build order slice complete.
 
 ## Next
-- Push the live test, wait for CI, and mark Slice 5 complete if green.
+- None.
 
 ## Decisions made
 - Deploy branch is `agent/build`.
