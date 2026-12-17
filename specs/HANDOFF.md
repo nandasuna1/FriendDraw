@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-16T23:12:00-03:00
 Branch: agent/build
-Current slice: U1 4, step 2 of 4
-Last commit: 0534295 slice U1 4 step 1: add result screen
+Current slice: U1 4, step 3 of 4
+Last commit: 66b92a3 docs: checkpoint U1 slice 4 at step 1
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -39,9 +39,10 @@ Last commit: 0534295 slice U1 4 step 1: add result screen
 - Marked U1 slice 3 [x] after CI run 49958121179 passed.
 - Created the U1 slice 4 prompt and added a focused result screen with fade-in and reduced-motion support.
 - Full local checks pass after the step 1 result change.
+- Audited existing 320, 375, and 1280 px styles and confirmed safe-area and no-overflow rules remain active.
 
 ## Next
-- Audit all screens at 320, 375, and 1280 px and fix overflow or safe-area issues.
+- Add U9, U10, U11, and U12 verification and inspect result screenshots.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.
