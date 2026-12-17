@@ -1,8 +1,8 @@
 # Handoff
 Updated: 2026-12-16T23:12:00-03:00
 Branch: agent/build
-Current slice: U1 3, step 4 of 4
-Last commit: 5bd5cf6 slice U1 3 step 3: add creator start control
+Current slice: U1 4, step 1 of 4
+Last commit: pending
 
 ## Done
 - D1 deploy spec completed; all five slices passed CI and merged in FriendDraw#1.
@@ -36,9 +36,10 @@ Last commit: 5bd5cf6 slice U1 3 step 3: add creator start control
 - Added U4-U8 and U11 Playwright coverage, including stable join motion, size tiers, reduced motion, and 320px overflow.
 - Inspected waiting-room screenshots at 375x667 and 1280x800.
 - Full local checks pass with 17 e2e tests.
+- Marked U1 slice 3 [x] after CI run 49958121179 passed.
 
 ## Next
-- Push agent/build and wait for CI before marking slice 3 complete.
+- Build U1 slice 4 step 1: result screen.
 
 ## Decisions made
 - Deploy branch remains `agent/build`.
