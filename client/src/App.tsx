@@ -54,6 +54,7 @@ export function App() {
   const [code, setCode] = useState("");
   const [room, setRoom] = useState<Room | null>(null);
   const [error, setError] = useState("");
+  const [fieldError, setFieldError] = useState<"name" | "code" | null>(null);
   const [recipient, setRecipient] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -116,9 +117,16 @@ export function App() {
       .catch(() => setError("Could not load your result"));
   }, [room?.code, room?.status, name, view]);
 
+  function clearFieldError(field: "name" | "code") {
+    if (fieldError !== field) return;
+    setFieldError(null);
+    setError("");
+  }
+
   async function createRoom(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setFieldError(null);
     const response = await fetch("/api/rooms", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -126,6 +134,7 @@ export function App() {
     });
     if (!response.ok) {
       setError("Enter a name");
+      setFieldError("name");
       return;
     }
     const createdRoom = await response.json() as Room;
@@ -144,7 +153,9 @@ export function App() {
     });
     if (!response.ok) {
       const body = await response.json() as { error?: string };
-      setError(body.error ?? "Could not join the room");
+      const message = body.error ?? "Could not join the room";
+      setError(message);
+      setFieldError(message === "That name is taken" ? "name" : "code");
       return;
     }
     const joinedRoom = await response.json() as Room;
@@ -203,18 +214,46 @@ export function App() {
       {view === "create" && (
         <form onSubmit={createRoom}>
           <label htmlFor="create-name">Your name</label>
-          <input id="create-name" value={name} onChange={(event) => setName(event.target.value)} />
-          {error && <p role="alert">{error}</p>}
+          <input
+            id="create-name"
+            value={name}
+            aria-invalid={fieldError === "name"}
+            aria-describedby={fieldError === "name" ? "create-name-error" : undefined}
+            onChange={(event) => {
+              setName(event.target.value);
+              clearFieldError("name");
+            }}
+          />
+          {fieldError === "name" && <p className="field-error" id="create-name-error" role="alert">{error}</p>}
           <button className="button-primary" type="submit">Create room</button>
         </form>
       )}
       {view === "join" && (
         <form onSubmit={joinRoom}>
           <label htmlFor="room-code">Room code</label>
-          <input id="room-code" value={code} onChange={(event) => setCode(event.target.value)} />
+          <input
+            id="room-code"
+            value={code}
+            aria-invalid={fieldError === "code"}
+            aria-describedby={fieldError === "code" ? "room-code-error" : undefined}
+            onChange={(event) => {
+              setCode(event.target.value);
+              clearFieldError("code");
+            }}
+          />
+          {fieldError === "code" && <p className="field-error" id="room-code-error" role="alert">{error}</p>}
           <label htmlFor="join-name">Your name</label>
-          <input id="join-name" value={name} onChange={(event) => setName(event.target.value)} />
-          {error && <p role="alert">{error}</p>}
+          <input
+            id="join-name"
+            value={name}
+            aria-invalid={fieldError === "name"}
+            aria-describedby={fieldError === "name" ? "join-name-error" : undefined}
+            onChange={(event) => {
+              setName(event.target.value);
+              clearFieldError("name");
+            }}
+          />
+          {fieldError === "name" && <p className="field-error" id="join-name-error" role="alert">{error}</p>}
           <button className="button-primary" type="submit">Join room</button>
         </form>
       )}
